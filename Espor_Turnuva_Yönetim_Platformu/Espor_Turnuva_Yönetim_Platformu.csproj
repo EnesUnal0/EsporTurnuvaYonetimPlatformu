@@ -8,8 +8,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Areas\Admin\Controllers\" />
-    <Folder Include="Areas\Admin\Views\Dashboard\" />
     <Folder Include="Areas\Admin\Views\Games\" />
     <Folder Include="Areas\Admin\Views\Applications\" />
     <Folder Include="Areas\Admin\Views\Matches\" />
