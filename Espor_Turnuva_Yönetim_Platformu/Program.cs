@@ -1,46 +1,132 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+
 using Espor_Turnuva_Yönetim_Platformu.Data;
 using Espor_Turnuva_Yönetim_Platformu.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Veritabanı bağlantı adresini al
+// MVC servisleri
+builder.Services.AddControllersWithViews();
+
+
+// ========================================
+// 1. VERİTABANI BAĞLANTISI
+// ========================================
+
 var connectionString = builder.Configuration
     .GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException(
         "DefaultConnection bulunamadı.");
 
-// Entity Framework Core - SQL Server
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
 
-// ASP.NET Core Identity
-builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
-    .AddEntityFrameworkStores<ApplicationDbContext>()
-    .AddDefaultTokenProviders();
+
+// ========================================
+// 2. ASP.NET CORE IDENTITY
+// ========================================
+
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+{
+    // Kullanıcı ayarları
+    options.User.RequireUniqueEmail = true;
+
+    // E-posta doğrulaması şimdilik zorunlu değil
+    options.SignIn.RequireConfirmedAccount = false;
+
+    // Şifre güvenliği
+    options.Password.RequiredLength = 10;
+    options.Password.RequireDigit = true;
+    options.Password.RequireLowercase = true;
+    options.Password.RequireUppercase = true;
+    options.Password.RequireNonAlphanumeric = true;
+
+    // Hesap kilitleme
+    options.Lockout.AllowedForNewUsers = true;
+    options.Lockout.MaxFailedAccessAttempts = 5;
+    options.Lockout.DefaultLockoutTimeSpan =
+        TimeSpan.FromMinutes(10);
+
+})
+.AddEntityFrameworkStores<ApplicationDbContext>()
+.AddDefaultTokenProviders();
 
 
-// Add services to the container.
-builder.Services.AddControllersWithViews();
+// ========================================
+// 3. LOGIN VE ACCESS DENIED AYARLARI
+// ========================================
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Account/Login";
+    options.AccessDeniedPath = "/Account/AccessDenied";
+});
+
+
+// ========================================
+// 4. UYGULAMAYI OLUŞTUR
+// ========================================
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+
+// ========================================
+// 5. ADMIN VE USER ROLLERİNİ OLUŞTUR
+// ========================================
+
+using (var scope = app.Services.CreateScope())
+{
+    await IdentitySeeder.SeedAsync(
+        scope.ServiceProvider,
+        app.Configuration);
+}
+
+
+// ========================================
+// 6. HTTP AYARLARI
+// ========================================
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
+
 app.UseRouting();
 
+
+// ========================================
+// 7. KİMLİK DOĞRULAMA VE YETKİLENDİRME
+// ========================================
+
 app.UseAuthentication();
+
 app.UseAuthorization();
 
+
+// ========================================
+// 8. STATİK DOSYALAR
+// ========================================
+
 app.MapStaticAssets();
+
+
+// ========================================
+// 9. ADMIN AREA ROUTE
+// ========================================
+
+app.MapControllerRoute(
+    name: "areas",
+    pattern: "{area:exists}/{controller=Dashboard}/{action=Index}/{id?}")
+    .WithStaticAssets();
+
+
+// ========================================
+// 10. NORMAL MVC ROUTE
+// ========================================
 
 app.MapControllerRoute(
     name: "default",
