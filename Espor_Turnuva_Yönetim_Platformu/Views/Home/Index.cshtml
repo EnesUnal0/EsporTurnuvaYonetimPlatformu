@@ -1,8 +1,92 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model HomeViewModel
+@{
+    ViewData["Title"] = "Ana Sayfa";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+@section Hero {
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                @if (Model.FeaturedMatch != null)
+                {
+                    var match = Model.FeaturedMatch;
+
+                    <h1>@match.TournamentName</h1>
+                    <p class="mb-0">@match.RoundName, @Html.DateText(match.ScheduledAt)</p>
+                    <div class="hero-match">
+                        <span>@match.TeamAName</span>
+                        <span class="hero-score digits">@(match.HasScore ? $"{match.ScoreA} - {match.ScoreB}" : "vs")</span>
+                        <span>@match.TeamBName</span>
+                    </div>
+                    <div class="hero-actions">
+                        <a asp-controller="Tournaments" asp-action="Details" asp-route-id="@match.TournamentId" class="btn btn-hero">Turnuvaya git</a>
+                        <a asp-controller="Matches" asp-action="Index" class="btn btn-hero-outline">Fikstür</a>
+                    </div>
+                }
+                else
+                {
+                    <h1>Rekabete şekil ver.</h1>
+                    <p class="mb-0">Takımını kur, kadronu tamamla ve açık turnuvalara başvur.</p>
+                    <div class="hero-actions">
+                        <a asp-controller="Teams" asp-action="Create" class="btn btn-hero">Takım oluştur</a>
+                        <a asp-controller="Tournaments" asp-action="Index" class="btn btn-hero-outline">Turnuvalar</a>
+                    </div>
+                }
+            </div>
+            <div class="hero-mark">
+                <partial name="_Anvil" />
+            </div>
+        </div>
+    </section>
+}
+
+<div class="row gx-lg-5 gy-4">
+    <div class="col-lg-8">
+        <section class="section">
+            <div class="section-head">
+                <h2>Turnuvalar</h2>
+                <a asp-controller="Tournaments" asp-action="Index">Tüm turnuvalar</a>
+            </div>
+
+            @if (Model.Tournaments.Count == 0)
+            {
+                <p class="text-muted">Şu an açık turnuva yok. Yeni turnuvalar burada görünecek.</p>
+            }
+
+            <div class="row g-3">
+                @foreach (var tournament in Model.Tournaments)
+                {
+                    <div class="col-md-6">
+                        <partial name="_TournamentCard" model="tournament" />
+                    </div>
+                }
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-head">
+                <h2>Yaklaşan maçlar</h2>
+                <a asp-controller="Matches" asp-action="Index">Fikstür</a>
+            </div>
+            @await Component.InvokeAsync("MatchList", new { results = false, count = 5 })
+        </section>
+
+        <section class="section">
+            <div class="section-head">
+                <h2>Son sonuçlar</h2>
+                <a asp-controller="Matches" asp-action="Index" asp-route-results="true">Tüm sonuçlar</a>
+            </div>
+            @await Component.InvokeAsync("MatchList", new { results = true, count = 5 })
+        </section>
+    </div>
+
+    <aside class="col-lg-4">
+        <div class="section-head">
+            <h2>Duyurular</h2>
+            <a asp-controller="Announcements" asp-action="Index">Tümü</a>
+        </div>
+        <div class="panel">
+            @await Component.InvokeAsync("LatestAnnouncements", new { count = 5, tournamentId = (int?)null })
+        </div>
+    </aside>
 </div>

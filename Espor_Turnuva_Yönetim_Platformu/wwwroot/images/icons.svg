@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="trophy" viewBox="0 0 24 24"><path d="M7 4H17V10A5 5 0 0 1 7 10ZM7 6H4V7A3 3 0 0 0 7 10M17 6H20V7A3 3 0 0 1 17 10M12 15V20M8 20H16" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6.1L14.4 8.5L12 10.9L9.6 8.5Z" fill="#FF4A1C"/></symbol>
+  <symbol id="team" viewBox="0 0 24 24"><path d="M5 4H19V12C19 16 16 19 12 21C8 19 5 16 5 12Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8.6L14.4 11L12 13.4L9.6 11Z" fill="#FF4A1C"/></symbol>
+  <symbol id="match" viewBox="0 0 24 24"><path d="M3 5H10V19H3M10 12H15" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 9.6L21.4 12L19 14.4L16.6 12Z" fill="#FF4A1C"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><path d="M4 6H20V20H4ZM4 10H20M8 3V6M16 3V6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12.6L14.4 15L12 17.4L9.6 15Z" fill="#FF4A1C"/></symbol>
+  <symbol id="live" viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 9.6L13.4 12L11 14.4L8.6 12Z" fill="#FF4A1C"/></symbol>
+  <symbol id="ranking" viewBox="0 0 24 24"><path d="M3 20H21M4 20V14H9M9 20V10H15V20M15 13H20V20" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.6L14.4 5L12 7.4L9.6 5Z" fill="#FF4A1C"/></symbol>
+  <symbol id="game" viewBox="0 0 24 24"><path d="M3 7H21V14C21 17 19 18 17 18L15 15H9L7 18C5 18 3 17 3 14ZM8 9.5V12.5M6.5 11H9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8.6L18.4 11L16 13.4L13.6 11Z" fill="#FF4A1C"/></symbol>
+  <symbol id="rules" viewBox="0 0 24 24"><path d="M6 3H18V21H6ZM9 8H15M9 12H15" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 14.1L14.4 16.5L12 18.9L9.6 16.5Z" fill="#FF4A1C"/></symbol>
+  <symbol id="news" viewBox="0 0 24 24"><path d="M4 9H8L17 4V20L8 15H4ZM8 15V20H11V16" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21 9.6L23.4 12L21 14.4L18.6 12Z" fill="#FF4A1C"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><path d="M8 4H16V11H8ZM4 21V15H20V21" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 15.6L14.4 18L12 20.4L9.6 18Z" fill="#FF4A1C"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6H21M3 12H21M3 18H21" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="theme" viewBox="0 0 24 24"><path d="M12 3L21 12L12 21L3 12Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3L21 12L12 21Z" fill="currentColor"/></symbol>
+</svg>

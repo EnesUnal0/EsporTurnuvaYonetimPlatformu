@@ -1,0 +1,85 @@
+﻿@model WorldMatchListViewModel
+@{
+    ViewData["Title"] = "Dünyadan Maçlar";
+}
+
+<div class="page-head">
+    <h1>Dünyadan maçlar</h1>
+    <form method="get" asp-action="Index">
+        <input type="hidden" name="tab" value="@Model.Tab" />
+        <label for="game" class="form-label">Oyun</label>
+        <select id="game" name="game" class="form-select" onchange="this.form.submit()">
+            @foreach (var game in Model.Games)
+            {
+                <option value="@game.Key" selected="@(game.Key == Model.Game)">@game.Value</option>
+            }
+        </select>
+        <noscript><button type="submit" class="btn btn-primary mt-2">Göster</button></noscript>
+    </form>
+</div>
+
+<ul class="nav nav-tabs mb-4">
+    @foreach (var tab in Model.Tabs)
+    {
+        <li class="nav-item">
+            <a class="nav-link @(tab.Key == Model.Tab ? "active" : "")"
+               asp-action="Index" asp-route-game="@Model.Game" asp-route-tab="@tab.Key">@tab.Value</a>
+        </li>
+    }
+</ul>
+
+@if (Model.ErrorMessage != null)
+{
+    <div class="panel">
+        <p>@Model.ErrorMessage</p>
+    </div>
+}
+else if (Model.Result.Items.Count == 0)
+{
+    <div class="panel">
+        <p>@(Model.Tab == "running" ? "Bu oyunda şu an canlı maç yok. Yaklaşan maçlara bakabilirsiniz." : "Gösterilecek maç yok.")</p>
+    </div>
+}
+
+@foreach (var match in Model.Result.Items)
+{
+    bool hasScore = match.ScoreA != null && match.ScoreB != null;
+    bool isFinished = Model.Tab == "past";
+
+    <div class="match-row world-match @(isFinished ? "" : "is-open")">
+        <div class="match-side match-side-a @(isFinished && match.ScoreA > match.ScoreB ? "is-winner" : "")">
+            <span class="match-team">@match.TeamAName</span>
+            <team-logo src="@match.TeamALogo" name="@match.TeamAName" size="40"></team-logo>
+        </div>
+        <div class="match-score digits">
+            @if (hasScore)
+            {
+                <span>@match.ScoreA</span>
+                <span class="match-dash">-</span>
+                <span>@match.ScoreB</span>
+            }
+            else
+            {
+                <span class="match-dash">vs</span>
+            }
+        </div>
+        <div class="match-side match-side-b @(isFinished && match.ScoreB > match.ScoreA ? "is-winner" : "")">
+            <team-logo src="@match.TeamBLogo" name="@match.TeamBName" size="40"></team-logo>
+            <span class="match-team">@match.TeamBName</span>
+        </div>
+        <div class="match-info">
+            <strong>@match.LeagueName</strong><br />
+            <span class="text-muted">@match.StageName</span><br />
+            @Html.DateText(match.BeginAt)
+            @if (match.StreamUrl != null)
+            {
+                <br />
+                <a href="@match.StreamUrl" target="_blank" rel="noopener noreferrer">Yayını izle</a>
+            }
+        </div>
+    </div>
+}
+
+<pager current-page="Model.Result.Page" total-pages="Model.Result.TotalPages"></pager>
+
+<p class="text-muted small">Profesyonel maç bilgileri <a href="https://pandascore.co" target="_blank" rel="noopener noreferrer">PandaScore</a>'dan alınır, birkaç dakika gecikebilir.</p>

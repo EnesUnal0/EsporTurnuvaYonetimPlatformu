@@ -1,0 +1,529 @@
+/* Bracket Forge marka stili.
+   Public site ve Admin paneli birlikte kullanır.
+   Bütün renkler değişkendir: tema değişince yalnızca değişkenler değişir. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo.woff") format("woff");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+/* ---------- AÇIK TEMA ---------- */
+:root,
+[data-bs-theme="light"] {
+  --kor: #ff4a1c;
+  --komur: #14161a;
+  --mavi: #2a46e0;
+  --celik: #4a525f;
+
+  --page: #e6e8eb;
+  --surface: #ffffff;
+  --field: #ffffff;
+  --ink: #14161a;
+  --muted: #4a525f;
+  --line: #d3d7dd;
+  --link: #c4320a;
+  --link-hover: #14161a;
+  --danger: #a82a08;
+  --progress: #2a46e0;
+  --pattern: url("../images/pattern-light.svg");
+  --tone-1: #c9ced6;
+  --tone-2: #d6dae0;
+
+  --header: #ffffff;
+  --footer: #14161a;
+  --hero: #ff4a1c;
+  --hero-end: #ff7a30;
+  --glow: #ffc27a;
+  --hero-ink: #14161a;
+  --hero-button: #14161a;
+  --hero-button-ink: #ffffff;
+  --anvil: #14161a;
+  --spark: #ffffff;
+
+  --strong: #14161a;
+  --strong-ink: #ffffff;
+  --strong-muted: #a9b0bb;
+
+  --logo-ink: #14161a;
+  --logo-accent: #ff4a1c;
+  --logo-bg: #ffffff;
+}
+
+/* ---------- KOYU TEMA ---------- */
+[data-bs-theme="dark"] {
+  --page: #14161a;
+  --surface: #1f2329;
+  --field: #14161a;
+  --ink: #ffffff;
+  --muted: #a9b0bb;
+  --line: #363c46;
+  --link: #ff7047;
+  --link-hover: #ffffff;
+  --danger: #ff8a66;
+  --progress: #7c90ff;
+  --pattern: url("../images/pattern-dark.svg");
+  --tone-1: #2c323b;
+  --tone-2: #22272e;
+
+  --header: #14161a;
+  --footer: #0d0f12;
+  --hero: #0d0f12;
+  --hero-end: #2b130c;
+  --glow: #c2370f;
+  --hero-ink: #ffffff;
+  --hero-button: #ff4a1c;
+  --hero-button-ink: #14161a;
+  --anvil: #ff4a1c;
+  --spark: #ffffff;
+
+  --strong: #ffffff;
+  --strong-ink: #14161a;
+  --strong-muted: #4a525f;
+
+  --logo-ink: #ffffff;
+  --logo-accent: #ff4a1c;
+  --logo-bg: #14161a;
+}
+
+/* Bootstrap'in kendi değişkenlerini markaya bağla */
+:root,
+[data-bs-theme="light"],
+[data-bs-theme="dark"] {
+  --bs-body-font-family: "Archivo", Arial, sans-serif;
+  --bs-body-bg: var(--surface);
+  --bs-body-color: var(--ink);
+  --bs-emphasis-color: var(--ink);
+  --bs-heading-color: var(--ink);
+  --bs-secondary-color: var(--muted);
+  --bs-tertiary-bg: var(--page);
+  --bs-border-color: var(--line);
+  --bs-border-radius: 0;
+  --bs-border-radius-sm: 0;
+  --bs-border-radius-lg: 0;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Archivo", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+/* ---------- YAZI ---------- */
+h1, h2, h3, .display {
+  color: inherit;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* Skor ve saatlerde Archivo'nun dar hali */
+.digits {
+  font-weight: 800;
+  font-stretch: 62%;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+a { color: var(--link); }
+a:hover { color: var(--link-hover); }
+
+.text-muted, .form-text { color: var(--muted) !important; }
+.text-danger { color: var(--danger) !important; }
+
+.preserve-lines {
+  max-width: 70ch;
+  white-space: pre-line;
+}
+
+:focus-visible {
+  outline: 3px solid var(--mavi);
+  outline-offset: 2px;
+}
+
+[data-bs-theme="dark"] :focus-visible { outline-color: var(--progress); }
+
+/* ---------- LOGO VE SİMGE ---------- */
+.logo {
+  display: block;
+  width: 180px;
+  height: auto;
+}
+
+.icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.anvil { display: block; }
+
+.team-logo {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 0 0 28%;
+  background: var(--strong);
+  color: var(--strong-ink);
+  font-weight: 800;
+  object-fit: cover;
+}
+
+/* ---------- DÜĞMELER ---------- */
+.btn {
+  --bs-btn-border-radius: 0;
+  --bs-btn-border-width: 2px;
+  --bs-btn-font-weight: 700;
+}
+
+.btn-primary, .btn-success {
+  --bs-btn-bg: var(--kor);
+  --bs-btn-border-color: var(--kor);
+  --bs-btn-color: var(--komur);
+  --bs-btn-hover-bg: var(--strong);
+  --bs-btn-hover-border-color: var(--strong);
+  --bs-btn-hover-color: var(--strong-ink);
+  --bs-btn-active-bg: var(--strong);
+  --bs-btn-active-border-color: var(--strong);
+  --bs-btn-active-color: var(--strong-ink);
+}
+
+.btn-outline-primary, .btn-outline-secondary, .btn-outline-success {
+  --bs-btn-color: var(--ink);
+  --bs-btn-border-color: var(--ink);
+  --bs-btn-hover-bg: var(--strong);
+  --bs-btn-hover-border-color: var(--strong);
+  --bs-btn-hover-color: var(--strong-ink);
+  --bs-btn-active-bg: var(--strong);
+  --bs-btn-active-border-color: var(--strong);
+  --bs-btn-active-color: var(--strong-ink);
+}
+
+.btn-outline-danger {
+  --bs-btn-color: var(--danger);
+  --bs-btn-border-color: var(--danger);
+  --bs-btn-hover-bg: #a82a08;
+  --bs-btn-hover-border-color: #a82a08;
+  --bs-btn-active-bg: #a82a08;
+  --bs-btn-active-border-color: #a82a08;
+}
+
+.btn-link {
+  --bs-btn-color: var(--link);
+  --bs-btn-hover-color: var(--link-hover);
+}
+
+/* ---------- DURUM ETİKETLERİ ----------
+   Sınıf adları Helpers/EnumExtensions.cs içinden gelir */
+.badge {
+  border-radius: 0;
+  padding: 0.35em 0.75em;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.status-live { background: var(--kor); color: var(--komur); }
+.status-open { background: var(--mavi); color: #ffffff; }
+.status-done { background: var(--celik); color: #ffffff; }
+.status-bad { background: #a82a08; color: #ffffff; }
+.status-strong { background: var(--strong); color: var(--strong-ink); }
+
+/* ---------- FORM ---------- */
+.form-label { font-weight: 600; }
+
+.form-control, .form-select {
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background-color: var(--field);
+  color: var(--ink);
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--kor);
+  background-color: var(--field);
+  color: var(--ink);
+  box-shadow: none;
+  outline: 0;
+}
+
+.form-control.input-validation-error,
+.form-select.input-validation-error { border-color: var(--danger); }
+
+.form-check-input {
+  border: 2px solid var(--ink);
+  background-color: var(--field);
+}
+
+.form-check-input:checked {
+  border-color: var(--kor);
+  background-color: var(--kor);
+}
+
+.field-validation-error, .validation-summary-errors { font-weight: 600; }
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.filter-bar > div {
+  flex: 1 1 12rem;
+  max-width: 20rem;
+}
+
+/* ---------- TABLO, SAYFALAMA, MENÜ ---------- */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--ink);
+  --bs-table-border-color: var(--line);
+  --bs-table-hover-bg: var(--page);
+  --bs-table-hover-color: var(--ink);
+}
+
+.pagination {
+  --bs-pagination-color: var(--ink);
+  --bs-pagination-bg: var(--surface);
+  --bs-pagination-border-color: var(--line);
+  --bs-pagination-hover-color: var(--ink);
+  --bs-pagination-hover-bg: var(--page);
+  --bs-pagination-active-bg: var(--kor);
+  --bs-pagination-active-border-color: var(--kor);
+  --bs-pagination-active-color: var(--komur);
+  --bs-pagination-disabled-bg: var(--surface);
+  --bs-pagination-disabled-color: var(--muted);
+  --bs-pagination-border-radius: 0;
+  font-weight: 700;
+}
+
+.dropdown-menu {
+  --bs-dropdown-bg: var(--surface);
+  --bs-dropdown-color: var(--ink);
+  --bs-dropdown-link-color: var(--ink);
+  --bs-dropdown-link-hover-bg: var(--page);
+  --bs-dropdown-link-hover-color: var(--ink);
+  --bs-dropdown-link-active-bg: var(--kor);
+  --bs-dropdown-link-active-color: var(--komur);
+  --bs-dropdown-border-color: var(--line);
+  --bs-dropdown-border-radius: 0;
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.alert-info {
+  --bs-alert-bg: var(--page);
+  --bs-alert-color: var(--ink);
+  --bs-alert-border-color: var(--line);
+}
+
+/* SweetAlert pencereleri */
+body .swal2-popup {
+  border-radius: 0 0 0 28px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+body .swal2-popup .swal2-styled {
+  border-radius: 0;
+  font-weight: 700;
+}
+
+body .swal2-popup .swal2-confirm.swal2-styled {
+  background-color: var(--kor);
+  color: var(--komur);
+}
+
+body .swal2-popup .swal2-cancel.swal2-styled {
+  background-color: var(--celik);
+  color: #ffffff;
+}
+
+/* ---------- MAÇ SATIRI ---------- */
+.match-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5rem minmax(0, 1fr) 12.5rem;
+  align-items: center;
+  gap: 0 0.875rem;
+  margin-bottom: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 0 28px;
+  background: var(--surface);
+}
+
+.match-side {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  color: var(--muted);
+}
+
+.match-side-a {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.match-team { overflow-wrap: anywhere; }
+
+.match-side.is-winner, .is-open .match-side {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.match-score {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 2.25rem;
+}
+
+.match-dash { color: var(--muted); }
+
+.match-info { font-size: 0.9375rem; }
+
+/* ---------- TURNUVA AĞACI ---------- */
+.bracket {
+  display: flex;
+  gap: 56px;
+  overflow-x: auto;
+  padding: 0 4px 1rem 0;
+}
+
+.bracket-round {
+  display: flex;
+  flex: 1 0 12.5rem;
+  flex-direction: column;
+  max-width: 20rem;
+}
+
+.bracket-title {
+  margin-bottom: 0.75rem;
+  font-size: 1.125rem;
+}
+
+.bracket-matches {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.bracket-cell {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  padding: 0.5rem 0;
+}
+
+.bracket-match {
+  width: 100%;
+  border-radius: 0 0 0 22px;
+  background: var(--card-bg, var(--surface));
+  color: var(--card-ink, var(--ink));
+}
+
+.bracket-team {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.875rem 0.25rem 1.125rem;
+  color: var(--card-muted, var(--muted));
+  line-height: 1.2;
+}
+
+.bracket-team + .bracket-team {
+  border-top: 1px solid var(--card-line, var(--line));
+}
+
+.bracket-team .digits { font-size: 1.75rem; }
+
+.bracket-team.is-winner, .is-open .bracket-team {
+  color: var(--card-ink, var(--ink));
+  font-weight: 700;
+}
+
+.bracket-date {
+  padding: 0 1.125rem 0.5rem 1.375rem;
+  color: var(--card-muted, var(--muted));
+  font-size: 0.8125rem;
+}
+
+.bracket-date .text-muted { color: inherit !important; }
+
+/* Final kartı ters renkte durur */
+.bracket-match.is-final {
+  --card-bg: var(--strong);
+  --card-ink: var(--strong-ink);
+  --card-muted: var(--strong-muted);
+  --card-line: var(--celik);
+  border-radius: 0 0 0 36px;
+}
+
+.bracket-match.is-final .bracket-team {
+  min-height: 3.5rem;
+  font-size: 1.125rem;
+}
+
+/* Eşleşme çizgileri: iki maç birleşip sonraki tura bağlanır */
+.has-next .bracket-cell::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  width: 28px;
+  height: calc(50% + 2px);
+  border: 0 solid var(--celik);
+  border-right-width: 4px;
+}
+
+.has-next .bracket-cell:nth-child(odd)::after {
+  top: calc(50% - 2px);
+  border-top-width: 4px;
+}
+
+.has-next .bracket-cell:nth-child(even)::after {
+  bottom: calc(50% - 2px);
+  border-bottom-width: 4px;
+}
+
+.has-prev .bracket-cell::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 2px);
+  right: 100%;
+  width: 28px;
+  height: 4px;
+  background: var(--kor);
+}
+
+.has-next .bracket-cell.is-done::after { border-color: var(--kor); }
+
+@media (max-width: 767.98px) {
+  .match-row {
+    grid-template-columns: minmax(0, 1fr) 4.5rem minmax(0, 1fr);
+    padding: 0.75rem 1rem;
+  }
+
+  .match-info {
+    grid-column: 1 / -1;
+    padding-top: 0.25rem;
+    text-align: center;
+  }
+
+  .match-row .team-logo { display: none; }
+  .match-score { font-size: 1.875rem; }
+}

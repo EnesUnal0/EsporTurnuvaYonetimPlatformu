@@ -1,0 +1,63 @@
+﻿@model MatchFormViewModel
+@{
+    ViewData["Title"] = "Maç Sonucu";
+    var match = Model.Match!;
+    // Tek elemede her maçın kazananı olmalı, bu yüzden "İptal" seçeneği sunulmaz
+    var statuses = Html.GetEnumSelectList<MatchStatus>()
+        .Where(s => s.Value != ((int)MatchStatus.Cancelled).ToString());
+}
+
+<div class="card admin-form">
+    <div class="card-header">
+        <h2 class="card-title">@match.TournamentName, @match.RoundName</h2>
+    </div>
+    <div class="card-body">
+        <form asp-action="Edit" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="score-inputs mb-3">
+                <div>
+                    <label asp-for="ScoreA" class="form-label">@match.TeamAName</label>
+                    <input asp-for="ScoreA" class="form-control form-control-lg" min="0" />
+                    <span asp-validation-for="ScoreA" class="text-danger"></span>
+                </div>
+                <div>
+                    <label asp-for="ScoreB" class="form-label">@match.TeamBName</label>
+                    <input asp-for="ScoreB" class="form-control form-control-lg" min="0" />
+                    <span asp-validation-for="ScoreB" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Status" class="form-label"></label>
+                <select asp-for="Status" asp-items="statuses" class="form-select"></select>
+                <span asp-validation-for="Status" class="text-danger"></span>
+                <div class="form-text">Kazanan, maç "Tamamlandı" yapıldığında skordan belirlenir.</div>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="ScheduledAt" class="form-label"></label>
+                <input asp-for="ScheduledAt" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+                <span asp-validation-for="ScheduledAt" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Maçı kaydet</button>
+            <a asp-controller="Tournaments" asp-action="Details" asp-route-id="@match.TournamentId" class="btn btn-link">Vazgeç</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Planlanmış maça skor yazılınca durumu kendiliğinden "Tamamlandı" yap
+        $('#ScoreA, #ScoreB').on('input', function () {
+            const hasScore = $('#ScoreA').val() > 0 || $('#ScoreB').val() > 0;
+
+            if (hasScore && $('#Status').val() === '@((int)MatchStatus.Scheduled)') {
+                $('#Status').val('@((int)MatchStatus.Completed)');
+            }
+        });
+    </script>
+}

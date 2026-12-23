@@ -1,51 +1,87 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@{
+    // Menüde bulunduğumuz bölümü işaretlemek için
+    var current = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Active(string name) => name == current ? "active" : "";
+
+    // Adresin içindeki @ işareti Razor kodu sanılmasın diye değişkende tutuluyor
+    var sweetAlertUrl = "https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js";
+}
+<!DOCTYPE html>
+<html lang="tr">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Espor_Turnuva_Yönetim_Platformu</title>
-    <script type="importmap"></script>
+    <title>@ViewData["Title"] - Bracket Forge</title>
+    <link rel="icon" href="~/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/brand.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/Espor_Turnuva_Yönetim_Platformu.styles.css" asp-append-version="true" />
+    <script src="~/js/theme.js" asp-append-version="true"></script>
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Espor_Turnuva_Yönetim_Platformu</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
+    <canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+        <nav class="navbar navbar-expand-xl">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <partial name="_Logo" />
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteMenu"
+                        aria-controls="siteMenu" aria-expanded="false" aria-label="Menüyü aç">
+                    <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/icons.svg")#menu"></use></svg>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                <div class="collapse navbar-collapse" id="siteMenu">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link @Active("Tournaments")" asp-area="" asp-controller="Tournaments" asp-action="Index">Turnuvalar</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @Active("Matches")" asp-area="" asp-controller="Matches" asp-action="Index">Maçlar</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @Active("Teams")" asp-area="" asp-controller="Teams" asp-action="Index">Takımlar</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @Active("Announcements")" asp-area="" asp-controller="Announcements" asp-action="Index">Duyurular</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @Active("WorldMatches")" asp-area="" asp-controller="WorldMatches" asp-action="Index">Dünyadan Maçlar</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav align-items-xl-center">
+                        <partial name="_ThemeToggle" />
                         <partial name="_LoginPartial" />
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
+    @* Ana sayfa ve turnuva detayının üst bölümü *@
+    @await RenderSectionAsync("Hero", required: false)
+
+    <main class="container site-main">
+        @RenderBody()
+    </main>
+
+    @* Alt bölüm iki temada da koyu, bu yüzden logo burada hep beyaz *@
+    <footer class="site-footer" data-bs-theme="dark">
         <div class="container">
-            &copy; 2026 - Espor_Turnuva_Yönetim_Platformu - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <partial name="_Logo" />
+            <span>Espor turnuva yönetim platformu, 2026</span>
+            <a asp-area="" asp-controller="Home" asp-action="Privacy">Gizlilik</a>
         </div>
     </footer>
+
+    <partial name="_Notifications" />
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="@sweetAlertUrl"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/sparks.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

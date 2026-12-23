@@ -1,0 +1,34 @@
+﻿@model MatchCardViewModel
+@* Bir maçı tek satırda gösterir: A takımı - skor - B takımı *@
+<div class="match-row @(Model.Status == MatchStatus.Completed ? "" : "is-open")">
+    <div class="match-side match-side-a @(Model.TeamAWon ? "is-winner" : "")">
+        <span class="match-team">@Model.TeamAName</span>
+        <team-logo src="@Model.TeamALogo" name="@Model.TeamAName" size="40"></team-logo>
+    </div>
+    <div class="match-score digits">
+        @if (Model.HasScore)
+        {
+            <span>@Model.ScoreA</span>
+            <span class="match-dash">-</span>
+            <span>@Model.ScoreB</span>
+        }
+        else
+        {
+            <span class="match-dash">vs</span>
+        }
+    </div>
+    <div class="match-side match-side-b @(Model.TeamBWon ? "is-winner" : "")">
+        <team-logo src="@Model.TeamBLogo" name="@Model.TeamBName" size="40"></team-logo>
+        <span class="match-team">@Model.TeamBName</span>
+    </div>
+    <div class="match-info">
+        <a asp-area="" asp-controller="Tournaments" asp-action="Details" asp-route-id="@Model.TournamentId">@Model.TournamentName</a>,
+        @Model.RoundName
+        <br />
+        @Html.DateText(Model.ScheduledAt)
+        @if (Model.Status == MatchStatus.InProgress)
+        {
+            @Html.StatusBadge(Model.Status)
+        }
+    </div>
+</div>

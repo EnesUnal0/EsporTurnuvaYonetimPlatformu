@@ -1,82 +1,80 @@
-﻿@{
-    ViewData["Title"] = "Yönetim Paneli";
+﻿@model DashboardViewModel
+@{
+    ViewData["Title"] = "Özet";
+    var icons = Url.Content("~/images/icons.svg");
 }
 
-<div class="container mt-4">
+<div class="stats">
+    <a asp-controller="Tournaments" asp-action="Index" class="stat">
+        <span class="digits">@Model.ActiveTournamentCount</span> Aktif turnuva
+        <svg class="icon" aria-hidden="true"><use href="@icons#trophy"></use></svg>
+    </a>
+    <a asp-controller="Teams" asp-action="Index" class="stat">
+        <span class="digits">@Model.TeamCount</span> Takım
+        <svg class="icon" aria-hidden="true"><use href="@icons#team"></use></svg>
+    </a>
+    <a asp-controller="Games" asp-action="Index" class="stat">
+        <span class="digits">@Model.GameCount</span> Aktif oyun
+        <svg class="icon" aria-hidden="true"><use href="@icons#game"></use></svg>
+    </a>
+    <a asp-controller="Users" asp-action="Index" class="stat">
+        <span class="digits">@Model.UserCount</span> Kullanıcı
+        <svg class="icon" aria-hidden="true"><use href="@icons#user"></use></svg>
+    </a>
+</div>
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h2>Yönetim Paneli</h2>
-            <p class="text-muted">
-                Espor Turnuva Yönetim Platformu yönetim merkezi.
-            </p>
+<div class="row">
+    <div class="col-xl-6">
+        <div class="card mb-4">
+            <div class="card-header"><h2 class="card-title">Bekleyen başvurular</h2></div>
+            <div class="card-body">
+                @if (Model.PendingEntries.Count == 0)
+                {
+                    <p class="mb-0">Bekleyen başvuru yok.</p>
+                }
+                else
+                {
+                    <table class="table mb-3">
+                        <thead><tr><th>Takım</th><th>Turnuva</th></tr></thead>
+                        <tbody>
+                            @foreach (var entry in Model.PendingEntries)
+                            {
+                                <tr><td>@entry.TeamName</td><td>@entry.TournamentName</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                    <a asp-controller="Applications" asp-action="Index" class="btn btn-primary">Başvuruları incele</a>
+                }
+            </div>
         </div>
-
-        <span class="badge bg-danger fs-6">ADMIN</span>
     </div>
-
-    <div class="row g-4">
-
-        <div class="col-md-6 col-lg-3">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h5 class="card-title">Oyun Yönetimi</h5>
-                    <p class="card-text text-muted">
-                        Platformdaki oyunları yönetin.
-                    </p>
-                    <span class="badge bg-secondary">
-                        Yakında
-                    </span>
-                </div>
+    <div class="col-xl-6">
+        <div class="card mb-4">
+            <div class="card-header"><h2 class="card-title">Sonuç bekleyen maçlar</h2></div>
+            <div class="card-body">
+                @if (Model.OpenMatches.Count == 0)
+                {
+                    <p class="mb-0">Sonuç bekleyen maç yok.</p>
+                }
+                else
+                {
+                    <table class="table align-middle mb-0">
+                        <thead><tr><th>Maç</th><th>Tur</th><th></th></tr></thead>
+                        <tbody>
+                            @foreach (var match in Model.OpenMatches)
+                            {
+                                <tr>
+                                    <td>@match.TeamAName - @match.TeamBName</td>
+                                    <td>@match.RoundName</td>
+                                    <td class="text-end">
+                                        <a asp-controller="Matches" asp-action="Edit" asp-route-id="@match.Id" class="btn btn-sm btn-outline-primary">Sonuç gir</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
             </div>
         </div>
-
-        <div class="col-md-6 col-lg-3">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h5 class="card-title">Turnuva Yönetimi</h5>
-                    <p class="card-text text-muted">
-                        Turnuvaları oluşturun ve düzenleyin.
-                    </p>
-                    <span class="badge bg-secondary">
-                        Yakında
-                    </span>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-3">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h5 class="card-title">Başvuru Yönetimi</h5>
-                    <p class="card-text text-muted">
-                        Turnuva başvurularını inceleyin.
-                    </p>
-                    <span class="badge bg-secondary">
-                        Yakında
-                    </span>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-3">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h5 class="card-title">Kullanıcı Yönetimi</h5>
-                    <p class="card-text text-muted">
-                        Platform kullanıcılarını yönetin.
-                    </p>
-                    <span class="badge bg-secondary">
-                        Yakında
-                    </span>
-                </div>
-            </div>
-        </div>
-
     </div>
-
-    <div class="alert alert-success mt-4">
-        Admin paneline başarıyla giriş yaptınız.
-    </div>
-
 </div>

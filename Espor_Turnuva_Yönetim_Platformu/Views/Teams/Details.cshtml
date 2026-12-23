@@ -1,0 +1,51 @@
+﻿@model TeamDetailsViewModel
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="page-head">
+    <div class="d-flex align-items-center gap-3">
+        <team-logo src="@Model.LogoUrl" name="@Model.Name" size="88"></team-logo>
+        <div>
+            <h1>@Model.Name</h1>
+            <span class="text-muted">@(Model.Tag == null ? Model.GameName : $"{Model.GameName}, {Model.Tag}")</span>
+        </div>
+    </div>
+    @if (Model.CanManage)
+    {
+        <div class="d-flex gap-2">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Düzenle</a>
+            <form asp-action="Delete" method="post" data-confirm="Takım silinsin mi? Bu işlem geri alınamaz.">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <button type="submit" class="btn btn-outline-danger">Takımı sil</button>
+            </form>
+        </div>
+    }
+</div>
+
+<div class="row gx-lg-5 gy-4">
+    <div class="col-lg-8">
+        <h2>Kadro</h2>
+        <div class="panel">
+            <partial name="_Roster" />
+        </div>
+    </div>
+    <aside class="col-lg-4">
+        <h2>Katıldığı turnuvalar</h2>
+        <section class="panel">
+            @if (Model.Entries.Count == 0)
+            {
+                <p class="text-muted">Henüz turnuvaya katılmadı.</p>
+            }
+            <ul class="news-list">
+                @foreach (var entry in Model.Entries)
+                {
+                    <li>
+                        <a asp-area="" asp-controller="Tournaments" asp-action="Details" asp-route-id="@entry.TournamentId">@entry.TournamentName</a>
+                        <div>@Html.StatusBadge(entry.TournamentStatus)</div>
+                    </li>
+                }
+            </ul>
+        </section>
+    </aside>
+</div>

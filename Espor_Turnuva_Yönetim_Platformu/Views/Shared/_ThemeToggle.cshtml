@@ -1,0 +1,12 @@
+﻿@* Tema seçimi. Tıklamaları wwwroot/js/theme.js yönetir. *@
+<li class="nav-item dropdown">
+    <button type="button" class="nav-link btn btn-link theme-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Tema seç">
+        <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/icons.svg")#theme"></use></svg>
+        <span class="theme-label">Tema</span>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end">
+        <li><button type="button" class="dropdown-item" data-theme-choice="auto">Otomatik</button></li>
+        <li><button type="button" class="dropdown-item" data-theme-choice="light">Açık</button></li>
+        <li><button type="button" class="dropdown-item" data-theme-choice="dark">Koyu</button></li>
+    </ul>
+</li>

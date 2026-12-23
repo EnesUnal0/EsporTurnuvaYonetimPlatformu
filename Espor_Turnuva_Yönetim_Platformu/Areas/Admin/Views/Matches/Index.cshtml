@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Maçlar";
+}
+
+<div class="card table-card">
+    <div class="card-body">
+        <div class="filter-bar">
+            <div>
+                <label for="statusFilter" class="form-label">Durum</label>
+                <select id="statusFilter" class="form-select" asp-items="Html.GetEnumSelectList<MatchStatus>()">
+                    <option value="">Tümü</option>
+                </select>
+            </div>
+        </div>
+        <table id="matchesTable" class="table table-hover align-middle w-100"></table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const baseUrl = '@Url.Action("Index", "Matches", new { area = "Admin" })';
+
+        const table = createTable('#matchesTable', '@Url.Action("List")', [
+            { data: 'tournamentName', title: 'Turnuva' },
+            { data: 'roundName', title: 'Tur', orderable: false },
+            { data: 'teamAName', title: 'A takımı', orderable: false },
+            { data: 'score', title: 'Skor', orderable: false },
+            { data: 'teamBName', title: 'B takımı', orderable: false },
+            { data: 'scheduledAt', title: 'Tarih' },
+            statusColumn('Durum'),
+            actionColumn(function (row) {
+                return linkButton(baseUrl + '/Edit/' + row.id, 'Sonuç gir');
+            })
+        ], [[5, 'desc']], function () {
+            return { status: $('#statusFilter').val() };
+        });
+
+        $('#statusFilter').on('change', function () {
+            table.ajax.reload();
+        });
+    </script>
+}

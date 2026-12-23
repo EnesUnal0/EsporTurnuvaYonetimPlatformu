@@ -1,0 +1,128 @@
+/* AdminLTE'yi Bracket Forge markasına uyarlar. Renkler brand.css içinde. */
+
+body.bg-body-tertiary { background: var(--page) !important; }
+
+/* Desen burada çok daha soluk: tabloların arkasında göz yormasın */
+.app-main {
+  --veil: color-mix(in srgb, var(--page) 78%, transparent);
+  background: linear-gradient(var(--veil), var(--veil)), var(--pattern);
+}
+
+h1.h3 { font-size: 1.75rem; font-weight: 800; }
+
+/* Üst çubuk ve yan menü */
+.app-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--header) !important;
+}
+
+.app-header .nav-link { color: var(--ink); font-weight: 600; }
+
+.app-sidebar {
+  background: #14161a !important;
+  box-shadow: none !important;
+}
+
+[data-bs-theme="dark"] .app-sidebar { background: #0d0f12 !important; }
+
+.sidebar-brand { border-bottom-color: #363c46; }
+.sidebar-brand .logo { width: 170px; }
+
+.sidebar-menu .nav-link {
+  border-radius: 0 !important;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.sidebar-menu .nav-link:hover { background: #1f2329; color: #ffffff; }
+
+.sidebar-menu .nav-link.active,
+.sidebar-menu .nav-link.active:hover {
+  background: var(--kor) !important;
+  color: var(--komur) !important;
+}
+
+/* Seçili satır turuncu olduğu için rozet siyaha döner */
+.sidebar-menu .nav-link.active .nav-badge {
+  background: var(--komur);
+  color: #ffffff;
+}
+
+.sidebar-menu .icon { width: 22px; height: 22px; margin-right: 0.25rem; }
+
+.app-footer {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+/* Kartlar: yalnız sol alt köşe yuvarlak */
+.card {
+  --bs-card-bg: var(--surface);
+  --bs-card-border-width: 0;
+  --bs-card-border-radius: 0;
+  --bs-card-cap-bg: transparent;
+  border-radius: 0 0 0 28px;
+  box-shadow: none;
+}
+
+.card-header { border-bottom: 1px solid var(--line); }
+.card-title { font-size: 1.125rem; font-weight: 800; }
+
+.table-card .card-body { overflow-x: auto; }
+.admin-form { max-width: 44rem; }
+
+/* Beyaz kartın içindeki ağaçta maçlar gri zeminde durur */
+.card .bracket-match:not(.is-final) { --card-bg: var(--page); }
+
+/* Özet sayfasındaki sayılar */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem 1rem 1.5rem;
+  border-radius: 0 0 0 28px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.stat:hover { background: var(--strong); color: var(--strong-ink); }
+.stat .digits { font-size: 3.5rem; }
+.stat .icon { width: 36px; height: 36px; margin-left: auto; }
+
+.champion {
+  padding: 1rem 1.5rem;
+  border-radius: 0 0 0 28px;
+  background: var(--kor);
+  color: var(--komur);
+}
+
+.champion strong {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.score-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.score-inputs input {
+  font-size: 2.5rem;
+  font-weight: 800;
+  font-stretch: 62%;
+}

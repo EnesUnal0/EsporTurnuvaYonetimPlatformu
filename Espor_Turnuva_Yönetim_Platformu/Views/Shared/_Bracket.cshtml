@@ -1,0 +1,36 @@
+﻿@model List<BracketRoundViewModel>
+@* Turnuva ağacı: her tur bir sütun. Hem public sitede hem Admin'de kullanılır.
+   Bir turdaki maç sayısı sonraki turun tam iki katıysa çizgiler çizilir.
+   Bay geçen takım varsa bu eşitlik bozulur, o turda çizgi gösterilmez. *@
+<div class="bracket">
+    @for (int i = 0; i < Model.Count; i++)
+    {
+        var round = Model[i];
+        bool hasNext = i + 1 < Model.Count && round.Matches.Count == Model[i + 1].Matches.Count * 2;
+        bool hasPrev = i > 0 && Model[i - 1].Matches.Count == round.Matches.Count * 2;
+
+        <section class="bracket-round @(hasNext ? "has-next" : "") @(hasPrev ? "has-prev" : "")">
+            <h3 class="bracket-title">@round.Name</h3>
+            <div class="bracket-matches">
+                @foreach (var match in round.Matches)
+                {
+                    bool isDone = match.Status == MatchStatus.Completed;
+
+                    <div class="bracket-cell @(isDone ? "is-done" : "is-open")">
+                        <div class="bracket-match @(round.Name == "Final" ? "is-final" : "")">
+                            <div class="bracket-team @(match.TeamAWon ? "is-winner" : "")">
+                                <span>@match.TeamAName</span>
+                                <span class="digits">@(match.HasScore ? match.ScoreA.ToString() : "")</span>
+                            </div>
+                            <div class="bracket-team @(match.TeamBWon ? "is-winner" : "")">
+                                <span>@match.TeamBName</span>
+                                <span class="digits">@(match.HasScore ? match.ScoreB.ToString() : "")</span>
+                            </div>
+                            <div class="bracket-date">@Html.DateText(match.ScheduledAt)</div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+    }
+</div>

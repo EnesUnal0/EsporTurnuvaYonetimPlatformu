@@ -1,0 +1,18 @@
+﻿@model AnnouncementViewModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<article>
+    <h1>@Model.Title</h1>
+    <p class="text-muted">@Html.DateText(TurkeyTime.FromUtc(Model.CreatedAt))</p>
+    <div class="panel">
+        <p class="preserve-lines">@Model.Content</p>
+    </div>
+
+    @if (Model.TournamentId != null)
+    {
+        <a class="btn btn-primary" asp-controller="Tournaments" asp-action="Details" asp-route-id="@Model.TournamentId">Turnuva sayfasına git</a>
+    }
+    <a asp-action="Index" class="btn btn-link">Tüm duyurular</a>
+</article>

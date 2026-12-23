@@ -1,0 +1,124 @@
+﻿@model TournamentDetailsViewModel
+@{
+    ViewData["Title"] = Model.Name;
+    bool isEditable = Model.Status == TournamentStatus.Draft || Model.Status == TournamentStatus.Open;
+    bool isCancellable = isEditable || Model.Status == TournamentStatus.InProgress;
+}
+
+@section Actions {
+    @if (isEditable)
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Düzenle</a>
+    }
+    <a asp-action="Index" class="btn btn-outline-secondary">Listeye dön</a>
+}
+
+<div class="card mb-4">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Durum</dt>
+            <dd class="col-sm-9">@Html.StatusBadge(Model.Status)</dd>
+            <dt class="col-sm-3">Oyun</dt>
+            <dd class="col-sm-9">@Model.GameName</dd>
+            <dt class="col-sm-3">Başlangıç</dt>
+            <dd class="col-sm-9">@Html.DateText(Model.StartAt)</dd>
+            <dt class="col-sm-3">Format</dt>
+            <dd class="col-sm-9">@Model.Format.GetText()</dd>
+            <dt class="col-sm-3">Kadro</dt>
+            <dd class="col-sm-9">@Model.MinTeamSize - @Model.MaxTeamSize oyuncu</dd>
+            <dt class="col-sm-3">Onaylı takım</dt>
+            <dd class="col-sm-9">@Model.ApprovedCount / @Model.MaxEntries</dd>
+            <dt class="col-sm-3">Bekleyen başvuru</dt>
+            <dd class="col-sm-9">@Model.PendingCount</dd>
+        </dl>
+
+        <div class="d-flex flex-wrap gap-2">
+            @if (Model.Status == TournamentStatus.Draft)
+            {
+                <form asp-action="Publish" asp-route-id="@Model.Id" method="post">
+                    <button type="submit" class="btn btn-success">Yayına al</button>
+                </form>
+            }
+            @if (Model.Status == TournamentStatus.Open)
+            {
+                <form asp-action="Start" asp-route-id="@Model.Id" method="post"
+                      data-confirm="Turnuva başlasın mı? Başvurular kapanır, bekleyen başvurular reddedilir ve ilk turun maçları oluşur.">
+                    <button type="submit" class="btn btn-success">Turnuvayı başlat</button>
+                </form>
+            }
+            @if (isCancellable)
+            {
+                <form asp-action="Cancel" asp-route-id="@Model.Id" method="post"
+                      data-confirm="Turnuva iptal edilsin mi? Bu işlem geri alınamaz.">
+                    <button type="submit" class="btn btn-outline-danger">Turnuvayı iptal et</button>
+                </form>
+            }
+        </div>
+    </div>
+</div>
+
+@if (Model.ChampionName != null)
+{
+    <div class="champion mb-4">
+        <span>Şampiyon</span>
+        <strong>@Model.ChampionName</strong>
+    </div>
+}
+
+@if (Model.Rounds.Count > 0)
+{
+    <div class="card mb-4">
+        <div class="card-header"><h2 class="card-title">Turnuva ağacı</h2></div>
+        <div class="card-body">
+            <partial name="_Bracket" model="Model.Rounds" />
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header"><h2 class="card-title">Maçlar</h2></div>
+        <div class="card-body table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr><th>Tur</th><th>Maç</th><th>Skor</th><th>Tarih</th><th>Durum</th><th></th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var match in Model.Rounds.SelectMany(r => r.Matches))
+                    {
+                        <tr>
+                            <td>@match.RoundName</td>
+                            <td>@match.TeamAName - @match.TeamBName</td>
+                            <td>@(match.HasScore ? $"{match.ScoreA} - {match.ScoreB}" : "-")</td>
+                            <td>@Html.DateText(match.ScheduledAt)</td>
+                            <td>@Html.StatusBadge(match.Status)</td>
+                            <td class="text-end">
+                                <a asp-controller="Matches" asp-action="Edit" asp-route-id="@match.Id" class="btn btn-sm btn-outline-primary">Sonuç gir</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+<div class="card mb-4">
+    <div class="card-header"><h2 class="card-title">Onaylı takımlar</h2></div>
+    <div class="card-body">
+        @if (Model.Teams.Count == 0)
+        {
+            <p class="mb-0">Henüz onaylı takım yok. <a asp-controller="Applications" asp-action="Index">Başvuruları incele</a></p>
+        }
+        else
+        {
+            <ul class="mb-0">
+                @foreach (var team in Model.Teams)
+                {
+                    <li>
+                        <a asp-controller="Teams" asp-action="Details" asp-route-id="@team.Id">@team.Name</a>
+                        (@team.MemberCount oyuncu)
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+</div>

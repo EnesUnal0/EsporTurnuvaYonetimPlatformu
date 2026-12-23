@@ -1,0 +1,31 @@
+﻿@model GameFormViewModel
+@* Oyun ekleme ve düzenleme formlarının ortak alanları *@
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="ImageFile" class="form-label"></label>
+    @if (!string.IsNullOrEmpty(Model?.CurrentImageUrl))
+    {
+        <img src="@Model.CurrentImageUrl" alt="Mevcut görsel" class="d-block rounded mb-2" height="120" />
+    }
+    <input asp-for="ImageFile" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+    <div class="form-text">JPG, PNG veya WEBP, en fazla 2 MB.</div>
+    <span asp-validation-for="ImageFile" class="text-danger"></span>
+</div>
+
+<div class="form-check mb-4">
+    <input asp-for="IsActive" class="form-check-input" />
+    <label asp-for="IsActive" class="form-check-label"></label>
+</div>

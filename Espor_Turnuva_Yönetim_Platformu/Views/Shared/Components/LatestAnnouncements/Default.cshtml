@@ -1,0 +1,17 @@
+﻿@model List<AnnouncementViewModel>
+@if (Model.Count == 0)
+{
+    <p class="text-muted">Henüz duyuru yok.</p>
+}
+else
+{
+    <ul class="news-list">
+        @foreach (var item in Model)
+        {
+            <li>
+                <a asp-area="" asp-controller="Announcements" asp-action="Details" asp-route-id="@item.Id">@item.Title</a>
+                <div class="text-muted small">@Html.DateText(TurkeyTime.FromUtc(item.CreatedAt))</div>
+            </li>
+        }
+    </ul>
+}

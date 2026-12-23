@@ -1,31 +1,419 @@
-html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
+/* Public sitenin sayfa düzeni. Renkler ve ortak parçalar brand.css içinde. */
 
 body {
-  margin-bottom: 60px;
+  background: transparent; /* arkadaki kıvılcımlar görünsün */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1.25rem; }
+h2 { font-size: 1.375rem; margin-bottom: 0.875rem; }
+h3 { font-size: 1.375rem; }
+
+/* ---------- ÜST MENÜ ---------- */
+.site-header {
+  position: relative;
+  z-index: 20;
+  background: var(--header);
+  border-bottom: 1px solid var(--line);
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.site-header .navbar { padding: 0.75rem 0; }
+
+.site-header .nav-link {
+  padding: 0.5rem 0;
+  margin: 0 0.5rem;
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.site-header .nav-link:hover,
+.site-header .nav-link.active {
+  color: var(--ink);
+  box-shadow: inset 0 -3px var(--kor);
+}
+
+.site-header .navbar-toggler {
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  color: var(--ink);
+}
+
+/* ---------- SAYFANIN ÜST BÖLÜMÜ ----------
+   Kendi zemini yok: arkadaki kıvılcımlar buradan da geçer, sayfayla tek parça görünür.
+   Aşağıdaki içerikten yalnızca örsün üzerinde durduğu ince çizgi ayırır. */
+.hero {
+  --hero: var(--page);
+  --hero-ink: var(--ink);
+  --hero-button: var(--kor);
+  --hero-button-ink: var(--komur);
+  --glow: var(--kor);
+
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip; /* ışık yana taşmasın ama çizginin altına yayılabilsin */
+  color: var(--hero-ink);
+}
+
+/* Açık temada kıvılcım logodaki gibi turuncu */
+[data-bs-theme="light"] .hero {
+  --spark: var(--kor);
+  --glow: #ff8a3c;
+}
+
+.hero .container { position: relative; }
+
+.hero .container::after {
+  content: "";
+  position: absolute;
+  right: calc(var(--bs-gutter-x) * 0.5);
+  bottom: 0;
+  left: calc(var(--bs-gutter-x) * 0.5);
+  height: 2px;
+  background: color-mix(in srgb, var(--ink) 24%, transparent);
+}
+
+/* Giriş ve kayıt sayfasının renkli yarısı */
+.auth-side {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(105deg, var(--hero) 35%, var(--hero-end));
+  color: var(--hero-ink);
+}
+
+/* Örsün arkasındaki ocak ışığı yavaşça parlayıp söner */
+.hero::before, .auth-side::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  opacity: 0.45;
+  animation: forge-glow 7s ease-in-out infinite alternate;
+}
+
+.hero::before {
+  inset: -10% -12% -35% 48%;
+  animation-name: hero-glow;
+  opacity: 0.2;
+}
+
+.auth-side::before { inset: 10% -20% -30%; }
+
+@keyframes hero-glow {
+  to { opacity: 0.42; }
+}
+
+@keyframes forge-glow {
+  to { opacity: 0.9; }
+}
+
+.hero .container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.hero-content {
+  flex: 1;
+  min-width: 0;
+  padding: 2.75rem 0 2.5rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6.5vw, 5rem);
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  margin-bottom: 0.75rem;
+}
+
+.hero p { font-size: 1.25rem; font-weight: 500; }
+.hero a:not(.btn) { color: inherit; }
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.btn-hero {
+  --bs-btn-bg: var(--hero-button);
+  --bs-btn-border-color: var(--hero-button);
+  --bs-btn-color: var(--hero-button-ink);
+  --bs-btn-hover-bg: var(--strong);
+  --bs-btn-hover-border-color: var(--strong);
+  --bs-btn-hover-color: var(--strong-ink);
+  --bs-btn-padding-x: 1.5rem;
+  --bs-btn-padding-y: 0.625rem;
+}
+
+.btn-hero-outline {
+  --bs-btn-border-color: var(--hero-ink);
+  --bs-btn-color: var(--hero-ink);
+  --bs-btn-hover-bg: var(--hero-ink);
+  --bs-btn-hover-border-color: var(--hero-ink);
+  --bs-btn-hover-color: var(--hero);
+  --bs-btn-padding-x: 1.5rem;
+  --bs-btn-padding-y: 0.625rem;
+}
+
+/* Örs bandın alt kenarına oturur, kıvılcımın üstünde şampiyon yazar */
+.hero-mark {
+  flex: none;
+  width: min(17rem, 26vw);
+  padding-top: 1.5rem;
+  text-align: center;
+}
+
+.hero-mark .anvil { width: 100%; }
+
+.hero-champion {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+}
+
+/* Ana sayfada öne çıkan maç */
+.hero-match {
+  display: grid;
+  grid-template-columns: minmax(0, auto) auto minmax(0, auto);
+  justify-content: start;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  margin-top: 1.25rem;
+  font-size: clamp(1.125rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.hero-score { font-size: clamp(3rem, 7vw, 5.5rem); }
+
+/* ---------- YÜKSELEN KIVILCIMLAR ----------
+   Bütün sayfanın arkasında duran tuval. Çizimi wwwroot/js/sparks.js yapar. */
+html { background: var(--page); }
+
+.sparks {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Bilgisayarında hareketi kapatan kullanıcıda ışık sabit durur */
+@media (prefers-reduced-motion: reduce) {
+  .hero::before { animation: none; opacity: 0.3; }
+  .auth-side::before { animation: none; opacity: 0.7; }
+}
+
+/* ---------- SAYFA ---------- */
+.site-main {
+  position: relative; /* üst bölümün ışığı kartların arkasında kalsın */
+  flex: 1;
+  padding-top: 2.5rem;
+  padding-bottom: 4rem;
+}
+
+.page-head, .section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.page-head { margin-bottom: 1.75rem; }
+.page-head h1 { margin: 0; }
+.section-head { margin-bottom: 0.875rem; }
+.section-head h2 { margin: 0; }
+.section-head a { font-weight: 600; }
+.section { margin-bottom: 2.75rem; }
+
+.form-page { max-width: 38rem; }
+
+.panel {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 0 0 0 36px;
+  background: var(--surface);
+}
+
+.panel > :last-child { margin-bottom: 0; }
+
+/* Turnuva kartı */
+.tournament-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0 0 0 36px;
+  background: var(--surface);
+}
+
+.tournament-image {
+  width: 100%;
+  height: 8rem;
+  object-fit: cover;
+}
+
+.tournament-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.625rem;
+  padding: 1.25rem 1.25rem 1.5rem 1.5rem;
+}
+
+.tournament-body h3 { margin: 0; }
+.tournament-body h3 a { color: var(--ink); text-decoration: none; }
+.tournament-body h3 a:hover { color: var(--link); }
+
+.fill {
+  width: 100%;
+  height: 8px;
+  margin-top: auto;
+  background: var(--line);
+}
+
+.fill span {
+  display: block;
+  height: 100%;
+  background: var(--progress);
+}
+
+.facts { display: grid; gap: 0.75rem; margin: 0; }
+.facts dt { color: var(--muted); font-weight: 400; }
+.facts dd { margin: 0; font-weight: 700; }
+
+/* Listeler */
+.team-list, .news-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team-list li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.625rem 0;
+}
+
+.team-list li + li, .news-list li + li { border-top: 1px solid var(--line); }
+.news-list li { padding: 0.75rem 0; }
+.news-list li:first-child, .team-list li:first-child { padding-top: 0; }
+.news-list li:last-child, .team-list li:last-child { padding-bottom: 0; }
+
+.team-list a, .news-list a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.team-list a:hover, .news-list a:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.team-grid li, .team-grid li:first-child, .team-grid li:last-child {
+  padding: 1rem 1.25rem;
+  border: 0;
+  border-radius: 0 0 0 28px;
+  background: var(--surface);
+}
+
+.nav-tabs {
+  --bs-nav-tabs-border-color: var(--line);
+  --bs-nav-tabs-border-radius: 0;
+  --bs-nav-tabs-link-active-bg: var(--strong);
+  --bs-nav-tabs-link-active-color: var(--strong-ink);
+  --bs-nav-tabs-link-active-border-color: var(--strong);
+  --bs-nav-link-color: var(--ink);
+  --bs-nav-link-hover-color: var(--link);
+  font-weight: 700;
+}
+
+/* Dünyadan Maçlar: takım logoları dışarıdan gelir, beyaz zeminde okunur */
+.world-match img.team-logo {
+  padding: 4px;
+  background: #ffffff;
+  object-fit: contain;
+}
+
+/* ---------- GİRİŞ VE KAYIT ---------- */
+.auth {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 0 0 0 64px;
+  background: var(--surface);
+}
+
+.auth-form { padding: 3rem clamp(1.5rem, 5vw, 4rem) 3.5rem; }
+
+.auth-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 3rem 2rem 0;
+}
+
+.auth-side .display {
+  margin: 0;
+  align-self: flex-start;
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
+}
+
+.auth-side .anvil { width: 70%; }
+
+/* ---------- ALT BÖLÜM ---------- */
+.site-footer {
+  padding: 1.75rem 0;
+  background: var(--footer);
+  color: #ffffff;
+}
+
+.site-footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.site-footer a { color: #ffffff; }
+.site-footer .logo { width: 150px; }
+
+/* Menü dolduğunda tema düğmesinde yalnızca simge kalır */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .site-header .theme-label { display: none; }
+}
+
+@media (max-width: 1199.98px) {
+  .site-header .nav-link { margin: 0; }
+  .site-header .nav-link.active { box-shadow: inset 4px 0 var(--kor); padding-left: 0.875rem; }
+  .site-header .btn { margin-top: 0.5rem; }
+}
+
+@media (max-width: 767.98px) {
+  .hero-mark { display: none; }
+  .hero::before { inset: -10% -45% 5% 45%; }
+  .hero-match { gap: 0.25rem 1rem; }
+  .hero-match .team-logo { display: none; }
+  .auth { grid-template-columns: minmax(0, 1fr); }
+  .auth-side { display: none; }
 }

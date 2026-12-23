@@ -1,0 +1,23 @@
+﻿@model ProfileEditViewModel
+@{
+    ViewData["Title"] = "Profili Düzenle";
+}
+
+<div class="panel form-page">
+    <h1>Profili düzenle</h1>
+
+    <form asp-action="Edit" method="post">
+        <div class="mb-3">
+            <label asp-for="FullName" class="form-label"></label>
+            <input asp-for="FullName" class="form-control" />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Değişiklikleri kaydet</button>
+        <a asp-action="Index" class="btn btn-link">Vazgeç</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

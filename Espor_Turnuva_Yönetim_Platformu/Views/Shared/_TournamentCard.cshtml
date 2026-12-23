@@ -1,0 +1,22 @@
+﻿@model TournamentCardViewModel
+@{
+    int percent = Model.MaxEntries > 0 ? Model.ApprovedCount * 100 / Model.MaxEntries : 0;
+}
+<article class="tournament-card">
+    @if (!string.IsNullOrEmpty(Model.GameImageUrl))
+    {
+        <img class="tournament-image" src="@Model.GameImageUrl" alt="" />
+    }
+    <div class="tournament-body">
+        @Html.StatusBadge(Model.Status)
+        <h3>
+            <a asp-area="" asp-controller="Tournaments" asp-action="Details" asp-route-id="@Model.Id">@Model.Name</a>
+        </h3>
+        <div class="text-muted">
+            @Model.GameName<br />
+            @Html.DateText(Model.StartAt)
+        </div>
+        <div class="fill"><span style="width: @percent%"></span></div>
+        <strong>@Model.ApprovedCount / @Model.MaxEntries takım</strong>
+    </div>
+</article>
