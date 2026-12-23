@@ -3,9 +3,10 @@
 namespace Espor_Turnuva_Yönetim_Platformu.Data.Seed
 {
     // Sunum ve ekran görüntüsü için örnek veri ekler.
-    // Yalnızca Demo:Password ayarı girilmişse ve hiç takım/turnuva yoksa çalışır.
+    // Yalnızca Demo:Password ayarı girilmişse çalışır.
     // Şifre kodda değil, User Secrets içinde tutulur.
-    public static class DemoDataSeeder
+    // Bu dosya temel paketi, DemoDataSeeder.Extra.cs ek turnuvaları ekler.
+    public static partial class DemoDataSeeder
     {
         private static readonly string[] TeamNames =
         {
@@ -34,15 +35,28 @@ namespace Espor_Turnuva_Yönetim_Platformu.Data.Seed
 
             var context = services.GetRequiredService<ApplicationDbContext>();
 
-            if (await context.Tournaments.AnyAsync() || await context.Teams.AnyAsync())
-                return;
-
             var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
             var admin = (await userManager.GetUsersInRoleAsync("Admin")).FirstOrDefault();
 
             if (admin == null)
                 return;
 
+            // Temel paket: yalnızca hiç takım ve turnuva yoksa
+            if (!await context.Tournaments.AnyAsync() && !await context.Teams.AnyAsync())
+            {
+                await AddBasePackageAsync(context, userManager, admin, password);
+            }
+
+            // Ek paket: daha önce eklenmediyse
+            await AddExtraPackageAsync(context, userManager, admin, password);
+        }
+
+        private static async Task AddBasePackageAsync(
+            ApplicationDbContext context,
+            UserManager<ApplicationUser> userManager,
+            ApplicationUser admin,
+            string password)
+        {
             var game = await GetGameAsync(context, "Rocket League",
                 "3 kişilik takımlarla oynanan araçlı futbol oyunu.");
 
@@ -135,7 +149,7 @@ namespace Espor_Turnuva_Yönetim_Platformu.Data.Seed
                 Email = email,
                 EmailConfirmed = true,
                 FullName = FirstNames[number % FirstNames.Length] + " "
-                    + LastNames[number % LastNames.Length]
+                    + LastNames[(number + (number - 1) / 24) % LastNames.Length]
             };
 
             var result = await userManager.CreateAsync(user, password);

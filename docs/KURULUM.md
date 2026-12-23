@@ -42,13 +42,20 @@ Projeye sağ tıklayıp **Manage User Secrets** deyin ve mevcut ayarların yanı
 ```
 
 Şifre en az 10 karakter olmalı; büyük harf, küçük harf, rakam ve özel karakter içermeli.
-Veritabanında hiç takım ve turnuva yoksa uygulama açılırken 8 takım, 24 oyuncu ve 2 turnuva eklenir.
-Admin hesabının önceden oluşmuş olması gerekir.
+Admin hesabının önceden oluşmuş olması gerekir. Uygulama açılırken iki paket eklenir:
 
-- Oyuncular: `oyuncu1@demo.local` ... `oyuncu24@demo.local`
-- Kaptanlar: 1, 4, 7, 10, 13, 16, 19, 22
+- **Temel paket** (hiç takım ve turnuva yoksa): 8 takım, 24 oyuncu, 2 turnuva
+- **Ek paket** (daha önce eklenmediyse): 3 oyunda 24 takım, 40 oyuncuya tamamlanan hesaplar,
+  8 turnuva (3 biten, 2 devam eden, 2 açık, 1 iptal), 7 duyuru ve oyun kapakları
 
-Canlı siteye bu ayarı koymayın.
+Mevcut kayıtlarınız silinmez veya değişmez. Yalnızca görseli olmayan oyunlara kapak eklenir.
+Tarihler eklendiği güne göre hesaplanır, sonradan admin panelinden değiştirilebilir.
+
+- Oyuncular: `oyuncu1@demo.local` ... `oyuncu40@demo.local`
+- Temel paketin kaptanları: 1, 4, 7, 10, 13, 16, 19, 22
+
+Canlı sitede örnek veri isterseniz ayarın adı `Demo__Password` olur. Başka yerde kullanmadığınız
+güçlü bir şifre seçin ve veriler eklendikten sonra ayarı silin.
 
 **Dünyadan Maçlar sayfası için:** pandascore.co üzerinde ücretsiz hesap açın, panelden Access Token'ı kopyalayın:
 
