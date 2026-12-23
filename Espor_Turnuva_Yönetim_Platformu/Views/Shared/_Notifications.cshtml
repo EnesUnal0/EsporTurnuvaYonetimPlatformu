@@ -1,0 +1,9 @@
+﻿@* Controller'daki Notify(...) mesajını site.js SweetAlert ile gösterir *@
+@if (TempData["Success"] is string success)
+{
+    <div id="notification" data-type="success" data-message="@success" hidden></div>
+}
+else if (TempData["Error"] is string error)
+{
+    <div id="notification" data-type="error" data-message="@error" hidden></div>
+}

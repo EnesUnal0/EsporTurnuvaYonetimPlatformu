@@ -1,82 +1,91 @@
-﻿@{
-    ViewData["Title"] = "Yönetim Paneli";
+﻿@model DashboardViewModel
+@{
+    ViewData["Title"] = "Özet";
 }
 
-<div class="container mt-4">
-
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h2>Yönetim Paneli</h2>
-            <p class="text-muted">
-                Espor Turnuva Yönetim Platformu yönetim merkezi.
-            </p>
+<div class="row">
+    <div class="col-sm-6 col-xl-3">
+        <div class="small-box text-bg-primary">
+            <div class="inner"><h3>@Model.ActiveTournamentCount</h3><p>Aktif turnuva</p></div>
+            <i class="small-box-icon bi bi-trophy"></i>
+            <a asp-controller="Tournaments" asp-action="Index" class="small-box-footer link-light">Turnuvalara git</a>
         </div>
-
-        <span class="badge bg-danger fs-6">ADMIN</span>
     </div>
-
-    <div class="row g-4">
-
-        <div class="col-md-6 col-lg-3">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h5 class="card-title">Oyun Yönetimi</h5>
-                    <p class="card-text text-muted">
-                        Platformdaki oyunları yönetin.
-                    </p>
-                    <span class="badge bg-secondary">
-                        Yakında
-                    </span>
-                </div>
-            </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="small-box text-bg-success">
+            <div class="inner"><h3>@Model.TeamCount</h3><p>Takım</p></div>
+            <i class="small-box-icon bi bi-people"></i>
+            <a asp-controller="Teams" asp-action="Index" class="small-box-footer link-light">Takımlara git</a>
         </div>
-
-        <div class="col-md-6 col-lg-3">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h5 class="card-title">Turnuva Yönetimi</h5>
-                    <p class="card-text text-muted">
-                        Turnuvaları oluşturun ve düzenleyin.
-                    </p>
-                    <span class="badge bg-secondary">
-                        Yakında
-                    </span>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-3">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h5 class="card-title">Başvuru Yönetimi</h5>
-                    <p class="card-text text-muted">
-                        Turnuva başvurularını inceleyin.
-                    </p>
-                    <span class="badge bg-secondary">
-                        Yakında
-                    </span>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-3">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h5 class="card-title">Kullanıcı Yönetimi</h5>
-                    <p class="card-text text-muted">
-                        Platform kullanıcılarını yönetin.
-                    </p>
-                    <span class="badge bg-secondary">
-                        Yakında
-                    </span>
-                </div>
-            </div>
-        </div>
-
     </div>
-
-    <div class="alert alert-success mt-4">
-        Admin paneline başarıyla giriş yaptınız.
+    <div class="col-sm-6 col-xl-3">
+        <div class="small-box text-bg-warning">
+            <div class="inner"><h3>@Model.GameCount</h3><p>Aktif oyun</p></div>
+            <i class="small-box-icon bi bi-controller"></i>
+            <a asp-controller="Games" asp-action="Index" class="small-box-footer link-dark">Oyunlara git</a>
+        </div>
     </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="small-box text-bg-secondary">
+            <div class="inner"><h3>@Model.UserCount</h3><p>Kullanıcı</p></div>
+            <i class="small-box-icon bi bi-person"></i>
+            <a asp-controller="Users" asp-action="Index" class="small-box-footer link-light">Kullanıcılara git</a>
+        </div>
+    </div>
+</div>
 
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card mb-4">
+            <div class="card-header"><h2 class="card-title">Bekleyen başvurular</h2></div>
+            <div class="card-body">
+                @if (Model.PendingEntries.Count == 0)
+                {
+                    <p class="mb-0">Bekleyen başvuru yok.</p>
+                }
+                else
+                {
+                    <table class="table">
+                        <thead><tr><th>Takım</th><th>Turnuva</th></tr></thead>
+                        <tbody>
+                            @foreach (var entry in Model.PendingEntries)
+                            {
+                                <tr><td>@entry.TeamName</td><td>@entry.TournamentName</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                    <a asp-controller="Applications" asp-action="Index" class="btn btn-primary">Başvuruları incele</a>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card mb-4">
+            <div class="card-header"><h2 class="card-title">Sonuç bekleyen maçlar</h2></div>
+            <div class="card-body">
+                @if (Model.OpenMatches.Count == 0)
+                {
+                    <p class="mb-0">Sonuç bekleyen maç yok.</p>
+                }
+                else
+                {
+                    <table class="table align-middle">
+                        <thead><tr><th>Maç</th><th>Tur</th><th></th></tr></thead>
+                        <tbody>
+                            @foreach (var match in Model.OpenMatches)
+                            {
+                                <tr>
+                                    <td>@match.TeamAName - @match.TeamBName</td>
+                                    <td>@match.RoundName</td>
+                                    <td class="text-end">
+                                        <a asp-controller="Matches" asp-action="Edit" asp-route-id="@match.Id" class="btn btn-sm btn-outline-primary">Sonuç gir</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+    </div>
 </div>

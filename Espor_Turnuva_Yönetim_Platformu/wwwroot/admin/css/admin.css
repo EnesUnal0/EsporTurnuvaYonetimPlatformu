@@ -1,0 +1,31 @@
+/* AdminLTE üzerine küçük eklemeler */
+
+.brand-link .brand-text {
+  font-weight: 600;
+}
+
+.table-card .card-body {
+  overflow-x: auto;
+}
+
+.admin-form {
+  max-width: 44rem;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.filter-bar > div {
+  min-width: 14rem;
+}
+
+.score-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}

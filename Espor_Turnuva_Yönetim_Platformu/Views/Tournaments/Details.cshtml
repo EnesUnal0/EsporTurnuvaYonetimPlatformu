@@ -1,0 +1,134 @@
+﻿@model TournamentDetailsViewModel
+@{
+    ViewData["Title"] = Model.Name;
+    bool canApply = Model.Status == TournamentStatus.Open
+        && Model.StartAt > TurkeyTime.Now
+        && Model.ApprovedCount < Model.MaxEntries;
+}
+
+<div class="page-head">
+    <div>
+        <span class="text-muted">@Model.GameName</span>
+        <h1>@Model.Name</h1>
+        @Html.StatusBadge(Model.Status)
+    </div>
+    @if (Model.ChampionName != null)
+    {
+        <div class="champion">
+            <span>Şampiyon</span>
+            <strong>@Model.ChampionName</strong>
+        </div>
+    }
+</div>
+
+<div class="row gx-lg-5 gy-5">
+    <div class="col-lg-8">
+        @if (Model.Rounds.Count > 0)
+        {
+            <h2>Turnuva ağacı</h2>
+            <partial name="_Bracket" model="Model.Rounds" />
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.Description))
+        {
+            <h2>Açıklama ve kurallar</h2>
+            <p class="preserve-lines">@Model.Description</p>
+        }
+
+        <h2>Katılan takımlar</h2>
+        @if (Model.Teams.Count == 0)
+        {
+            <p class="text-muted">Henüz onaylanmış takım yok.</p>
+        }
+        <ul class="team-list">
+            @foreach (var team in Model.Teams)
+            {
+                <li>
+                    <team-logo src="@team.LogoUrl" name="@team.Name" size="40"></team-logo>
+                    <a asp-controller="Teams" asp-action="Details" asp-route-id="@team.Id">@team.Name</a>
+                    <span class="text-muted ms-auto">@team.MemberCount oyuncu</span>
+                </li>
+            }
+        </ul>
+    </div>
+
+    <aside class="col-lg-4">
+        <section class="panel">
+            <h2>Bilgiler</h2>
+            <dl class="facts facts-stacked">
+                <div>
+                    <dt>Başlangıç</dt>
+                    <dd>@Html.DateText(Model.StartAt)</dd>
+                </div>
+                <div>
+                    <dt>Format</dt>
+                    <dd>@Model.Format.GetText()</dd>
+                </div>
+                <div>
+                    <dt>Kadro</dt>
+                    <dd>@Model.MinTeamSize - @Model.MaxTeamSize oyuncu</dd>
+                </div>
+                <div>
+                    <dt>Onaylı takım</dt>
+                    <dd>@Model.ApprovedCount / @Model.MaxEntries</dd>
+                </div>
+            </dl>
+        </section>
+
+        @if (Model.MyEntries.Count > 0)
+        {
+            <section class="panel">
+                <h2>Başvurunuz</h2>
+                @foreach (var entry in Model.MyEntries)
+                {
+                    <p>@entry.TeamName @Html.StatusBadge(entry.Status)</p>
+
+                    if (entry.CanWithdraw)
+                    {
+                        <form asp-action="Withdraw" method="post" data-confirm="Başvurunuz geri çekilsin mi?">
+                            <input type="hidden" name="entryId" value="@entry.Id" />
+                            <input type="hidden" name="tournamentId" value="@Model.Id" />
+                            <button type="submit" class="btn btn-outline-danger">Başvuruyu geri çek</button>
+                        </form>
+                    }
+                }
+            </section>
+        }
+
+        @if (canApply)
+        {
+            <section class="panel">
+                <h2>Başvuru</h2>
+                @if (User.Identity?.IsAuthenticated != true)
+                {
+                    <p>Başvurmak için giriş yapın.</p>
+                    <a class="btn btn-primary" asp-controller="Account" asp-action="Login"
+                       asp-route-returnUrl="@Url.Action("Details", new { id = Model.Id })">Giriş yap</a>
+                }
+                else if (Model.MyTeams.Count > 0)
+                {
+                    <form asp-action="Apply" method="post">
+                        <input type="hidden" name="tournamentId" value="@Model.Id" />
+                        <label for="teamId" class="form-label">Takımınız</label>
+                        @Html.DropDownList("teamId", Model.MyTeams, new { @class = "form-select mb-3" })
+                        <button type="submit" class="btn btn-primary w-100">Başvur</button>
+                    </form>
+                }
+                else if (Model.MyEntries.Count == 0)
+                {
+                    <p>Başvurmak için @Model.GameName oyununda kaptanı olduğunuz bir takım gerekir.</p>
+                    <a class="btn btn-primary" asp-controller="Teams" asp-action="Create">Takım oluştur</a>
+                }
+                else
+                {
+                    <p class="mb-0">Başvurunuz alındı.</p>
+                }
+            </section>
+        }
+
+        <section class="panel">
+            <h2>Turnuva duyuruları</h2>
+            @await Component.InvokeAsync("LatestAnnouncements", new { count = 3, tournamentId = (int?)Model.Id })
+        </section>
+    </aside>
+</div>

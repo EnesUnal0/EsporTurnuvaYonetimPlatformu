@@ -1,0 +1,44 @@
+﻿@{
+    ViewData["Title"] = "Duyurular";
+}
+
+@section Actions {
+    <a asp-action="Create" class="btn btn-primary">Duyuru ekle</a>
+}
+
+<div class="card table-card">
+    <div class="card-body">
+        <table id="announcementsTable" class="table table-hover align-middle w-100"></table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const baseUrl = '@Url.Action("Index", "Announcements", new { area = "Admin" })';
+
+        createTable('#announcementsTable', '@Url.Action("List")', [
+            { data: 'title', title: 'Başlık' },
+            { data: 'tournamentName', title: 'Turnuva', orderable: false },
+            { data: 'createdAt', title: 'Tarih' },
+            {
+                data: 'isPublished',
+                title: 'Durum',
+                render: function (data) {
+                    return data
+                        ? '<span class="badge text-bg-success">Yayında</span>'
+                        : '<span class="badge text-bg-secondary">Taslak</span>';
+                }
+            },
+            actionColumn(function (row) {
+                const text = row.isPublished ? 'Yayından kaldır' : 'Yayınla';
+                const question = row.isPublished
+                    ? 'Duyuru yayından kaldırılsın mı?'
+                    : 'Duyuru yayınlansın mı?';
+
+                return postButton(baseUrl + '/TogglePublish/' + row.id, text, 'outline-secondary', question) +
+                    linkButton(baseUrl + '/Edit/' + row.id, 'Düzenle') +
+                    postButton(baseUrl + '/Delete/' + row.id, 'Sil', 'outline-danger', 'Duyuru silinsin mi?');
+            })
+        ], [[2, 'desc']]);
+    </script>
+}

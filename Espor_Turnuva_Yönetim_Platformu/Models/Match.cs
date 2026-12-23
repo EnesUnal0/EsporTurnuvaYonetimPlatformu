@@ -8,6 +8,9 @@ namespace Espor_Turnuva_Yönetim_Platformu.Models
 
         public int TournamentId { get; set; }
 
+        // Turnuva ağacındaki tur numarası (1 = ilk tur)
+        public int Round { get; set; } = 1;
+
         public int ParticipantAEntryId { get; set; }
 
         public int ParticipantBEntryId { get; set; }

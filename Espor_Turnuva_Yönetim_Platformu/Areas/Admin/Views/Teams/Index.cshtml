@@ -1,0 +1,39 @@
+﻿@{
+    ViewData["Title"] = "Takımlar";
+}
+
+<div class="card table-card">
+    <div class="card-body">
+        <div class="filter-bar">
+            <div>
+                <label for="gameFilter" class="form-label">Oyun</label>
+                @Html.DropDownList("gameFilter", (IEnumerable<SelectListItem>)ViewBag.Games, "Tüm oyunlar", new { @class = "form-select" })
+            </div>
+        </div>
+        <table id="teamsTable" class="table table-hover align-middle w-100"></table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const baseUrl = '@Url.Action("Index", "Teams", new { area = "Admin" })';
+
+        const table = createTable('#teamsTable', '@Url.Action("List")', [
+            { data: 'name', title: 'Takım' },
+            { data: 'tag', title: 'Kısaltma', orderable: false },
+            { data: 'gameName', title: 'Oyun' },
+            { data: 'memberCount', title: 'Oyuncu' },
+            actionColumn(function (row) {
+                return linkButton(baseUrl + '/Details/' + row.id, 'Kadro') +
+                    linkButton(baseUrl + '/Edit/' + row.id, 'Düzenle') +
+                    postButton(baseUrl + '/Delete/' + row.id, 'Sil', 'outline-danger', 'Takım silinsin mi?');
+            })
+        ], [[0, 'asc']], function () {
+            return { gameId: $('#gameFilter').val() };
+        });
+
+        $('#gameFilter').on('change', function () {
+            table.ajax.reload();
+        });
+    </script>
+}

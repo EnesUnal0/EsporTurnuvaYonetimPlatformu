@@ -1,0 +1,28 @@
+﻿@model GameDetailsViewModel
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+@section Actions {
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Düzenle</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Listeye dön</a>
+}
+
+<div class="card admin-form">
+    <div class="card-body">
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" alt="@Model.Name" class="img-fluid rounded mb-3" />
+        }
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Durum</dt>
+            <dd class="col-sm-8">@(Model.IsActive ? "Aktif" : "Pasif")</dd>
+            <dt class="col-sm-4">Takım sayısı</dt>
+            <dd class="col-sm-8">@Model.TeamCount</dd>
+            <dt class="col-sm-4">Turnuva sayısı</dt>
+            <dd class="col-sm-8">@Model.TournamentCount</dd>
+            <dt class="col-sm-4">Açıklama</dt>
+            <dd class="col-sm-8 preserve-lines">@(Model.Description ?? "Açıklama girilmemiş.")</dd>
+        </dl>
+    </div>
+</div>

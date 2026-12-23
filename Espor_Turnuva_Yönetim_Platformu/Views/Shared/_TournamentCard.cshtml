@@ -1,0 +1,26 @@
+﻿@model TournamentCardViewModel
+<article class="tournament-card">
+    @if (!string.IsNullOrEmpty(Model.GameImageUrl))
+    {
+        <img class="tournament-image" src="@Model.GameImageUrl" alt="" />
+    }
+    <div class="tournament-body">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+            <span class="text-muted">@Model.GameName</span>
+            @Html.StatusBadge(Model.Status)
+        </div>
+        <h3>
+            <a asp-area="" asp-controller="Tournaments" asp-action="Details" asp-route-id="@Model.Id">@Model.Name</a>
+        </h3>
+        <dl class="facts">
+            <div>
+                <dt>Başlangıç</dt>
+                <dd>@Html.DateText(Model.StartAt)</dd>
+            </div>
+            <div>
+                <dt>Onaylı takım</dt>
+                <dd>@Model.ApprovedCount / @Model.MaxEntries</dd>
+            </div>
+        </dl>
+    </div>
+</article>

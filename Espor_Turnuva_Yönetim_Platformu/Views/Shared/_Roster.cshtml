@@ -1,0 +1,61 @@
+﻿@model TeamDetailsViewModel
+@* Takım kadrosu ve kadro işlemleri. Public ve Admin takım sayfası ortak kullanır.
+   Formlar bulunduğu alandaki TeamsController'a gider. *@
+<table class="table align-middle">
+    <thead>
+        <tr>
+            <th>Oyuncu</th>
+            <th>Görev</th>
+            @if (Model.CanManage && !Model.RosterLocked)
+            {
+                <th class="text-end">İşlem</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var member in Model.Members)
+        {
+            <tr>
+                <td>@member.FullName</td>
+                <td>@Html.StatusBadge(member.Role)</td>
+                @if (Model.CanManage && !Model.RosterLocked)
+                {
+                    <td class="text-end">
+                        @if (member.Role != TeamMemberRole.Captain)
+                        {
+                            <form asp-controller="Teams" asp-action="MakeCaptain" method="post" class="d-inline"
+                                  data-confirm="Kaptanlık bu oyuncuya devredilsin mi?">
+                                <input type="hidden" name="teamId" value="@Model.Id" />
+                                <input type="hidden" name="memberId" value="@member.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-secondary">Kaptan yap</button>
+                            </form>
+                            <form asp-controller="Teams" asp-action="RemoveMember" method="post" class="d-inline"
+                                  data-confirm="Oyuncu takımdan çıkarılsın mı?">
+                                <input type="hidden" name="teamId" value="@Model.Id" />
+                                <input type="hidden" name="memberId" value="@member.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Çıkar</button>
+                            </form>
+                        }
+                    </td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (Model.CanManage && Model.RosterLocked)
+{
+    <div class="alert alert-info">Takımın aktif bir turnuva başvurusu olduğu için kadro şu an değiştirilemez.</div>
+}
+else if (Model.CanManage)
+{
+    <form asp-controller="Teams" asp-action="AddMember" method="post" class="filter-bar">
+        <input type="hidden" name="teamId" value="@Model.Id" />
+        <div>
+            <label for="email" class="form-label">Oyuncunun e-posta adresi</label>
+            <input type="email" id="email" name="email" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Oyuncu ekle</button>
+    </form>
+    <p class="text-muted small">Oyuncunun siteye kayıtlı olması gerekir.</p>
+}

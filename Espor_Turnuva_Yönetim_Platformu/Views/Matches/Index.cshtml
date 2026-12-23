@@ -1,0 +1,27 @@
+﻿@model MatchListViewModel
+@{
+    ViewData["Title"] = Model.Results ? "Maç Sonuçları" : "Fikstür";
+}
+
+<h1>Maçlar</h1>
+
+<ul class="nav nav-tabs mb-4">
+    <li class="nav-item">
+        <a class="nav-link @(Model.Results ? "" : "active")" asp-action="Index">Fikstür</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(Model.Results ? "active" : "")" asp-action="Index" asp-route-results="true">Sonuçlar</a>
+    </li>
+</ul>
+
+@if (Model.Result.Items.Count == 0)
+{
+    <p class="text-muted">@(Model.Results ? "Henüz tamamlanan maç yok." : "Planlanmış maç yok.")</p>
+}
+
+@foreach (var match in Model.Result.Items)
+{
+    <partial name="_MatchRow" model="match" />
+}
+
+<pager current-page="Model.Result.Page" total-pages="Model.Result.TotalPages"></pager>

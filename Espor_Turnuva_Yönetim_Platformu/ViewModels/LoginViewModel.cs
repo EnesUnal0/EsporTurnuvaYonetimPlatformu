@@ -5,7 +5,7 @@ namespace Espor_Turnuva_Yönetim_Platformu.ViewModels
     public class LoginViewModel
     {
         [Required(ErrorMessage = "E-posta zorunludur.")]
-        [EmailAddress]
+        [EmailAddress(ErrorMessage = "Geçerli bir e-posta giriniz.")]
         [Display(Name = "E-posta")]
         public string Email { get; set; } = string.Empty;
 

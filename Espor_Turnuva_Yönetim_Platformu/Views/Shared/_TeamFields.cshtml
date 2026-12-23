@@ -1,0 +1,26 @@
+﻿@model TeamFormViewModel
+@* Takım ekleme ve düzenleme formlarının ortak alanları *@
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Tag" class="form-label"></label>
+    <input asp-for="Tag" class="form-control" />
+    <span asp-validation-for="Tag" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="LogoFile" class="form-label"></label>
+    @if (!string.IsNullOrEmpty(Model?.CurrentLogoUrl))
+    {
+        <div class="mb-2">
+            <team-logo src="@Model.CurrentLogoUrl" name="@Model.Name" size="64"></team-logo>
+        </div>
+    }
+    <input asp-for="LogoFile" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+    <div class="form-text">JPG, PNG veya WEBP, en fazla 2 MB.</div>
+    <span asp-validation-for="LogoFile" class="text-danger"></span>
+</div>

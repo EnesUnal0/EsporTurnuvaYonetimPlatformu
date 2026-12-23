@@ -1,31 +1,229 @@
-html {
-  font-size: 14px;
-}
+/* Public sitenin görünümü. Renk değişkenleri match.css içinde. */
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+:root {
+  --bs-body-font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  --bs-body-color: #1d2740;
+  --bs-secondary-color: #56627e;
+  --bs-link-color-rgb: 36, 81, 214;
+  --bs-link-hover-color-rgb: 21, 38, 75;
 }
 
 body {
-  margin-bottom: 60px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+h1, h2, h3, .navbar-brand, .hero-team, .hero-score {
+  font-family: "Saira Condensed", "Arial Narrow", sans-serif;
+  font-weight: 700;
+}
+
+h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+h2 { font-size: 1.625rem; margin-bottom: 0.75rem; }
+h3 { font-size: 1.375rem; }
+
+.text-muted {
+  color: var(--bs-secondary-color) !important;
+}
+
+/* Menü */
+.site-nav { background: var(--ink); }
+.site-nav .navbar-brand { font-size: 1.5rem; }
+.site-nav .nav-link { color: #dbe4f7; }
+.site-nav .nav-link:hover { color: var(--amber); }
+
+/* Ana sayfanın üstü: sıradaki maçın skor tabelası */
+.hero {
+  padding: 2.5rem 0 3rem;
+  background: var(--ink);
+  border-top: 1px solid #2c3f6b;
+  color: #fff;
+}
+
+.hero-title a { color: inherit; text-decoration: none; }
+.hero-title a:hover { text-decoration: underline; }
+
+.hero-match {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.hero-team {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: clamp(1.25rem, 3.5vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.hero-team .team-logo { background: var(--cobalt); }
+
+.hero-team:last-child {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.hero-score {
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  background: var(--amber);
+  color: var(--ink);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  text-align: center;
+}
+
+.hero-score small {
+  display: block;
+  font-family: var(--bs-body-font-family);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.hero-score .text-muted { color: inherit !important; }
+
+/* Sayfa düzeni */
+.site-main {
+  flex: 1;
+  padding-top: 2.5rem;
+  padding-bottom: 4rem;
+}
+
+.site-footer {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
   color: var(--bs-secondary-color);
-  text-align: end;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.page-head, .section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.page-head { margin-bottom: 2rem; }
+.section-head { margin-bottom: 0.75rem; }
+.section-head h2 { margin: 0; }
+
+.form-page { max-width: 38rem; }
+
+.panel {
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-radius: 4px;
+  background: var(--mist);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.filter-bar > div { flex: 1 1 12rem; max-width: 20rem; }
+
+/* Turnuva kartı */
+.tournament-card {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.tournament-image {
+  width: 100%;
+  height: 8rem;
+  object-fit: cover;
+}
+
+.tournament-body { padding: 1rem 1.25rem; }
+.tournament-body h3 { margin: 0.25rem 0 1rem; }
+
+.facts { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 0; }
+.facts dt { color: var(--bs-secondary-color); font-weight: 400; }
+.facts dd { margin: 0; font-weight: 600; }
+.facts-stacked { flex-direction: column; }
+
+/* Listeler */
+.team-list, .news-list {
+  padding: 0;
+  list-style: none;
+}
+
+.team-list li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.team-list a, .news-list a { font-weight: 600; }
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 0 2rem;
+  margin-bottom: 2rem;
+}
+
+.news-list li { padding: 0.625rem 0; border-bottom: 1px solid var(--line); }
+.panel .news-list li:last-child { border-bottom: 0; }
+
+.news-item {
+  max-width: 45rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Bootstrap düğmelerini palete uydur */
+.btn { --bs-btn-border-radius: 4px; }
+
+.btn-primary {
+  --bs-btn-bg: var(--cobalt);
+  --bs-btn-border-color: var(--cobalt);
+  --bs-btn-hover-bg: var(--ink);
+  --bs-btn-hover-border-color: var(--ink);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--cobalt);
+  --bs-btn-border-color: var(--cobalt);
+  --bs-btn-hover-bg: var(--cobalt);
+  --bs-btn-hover-border-color: var(--cobalt);
+}
+
+.pagination {
+  --bs-pagination-active-bg: var(--cobalt);
+  --bs-pagination-active-border-color: var(--cobalt);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767.98px) {
+  h1 { font-size: 2rem; }
+
+  .hero-match { gap: 0.75rem; }
+
+  .hero-team, .hero-team:last-child {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  .hero-team .team-logo { max-width: 3.5rem; max-height: 3.5rem; font-size: 1.25rem !important; }
+  .hero-score { padding: 0.5rem 0.75rem; }
+  .hero-score small { font-size: 0.875rem; }
 }

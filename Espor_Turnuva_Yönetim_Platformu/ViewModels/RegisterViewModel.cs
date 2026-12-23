@@ -5,7 +5,7 @@ namespace Espor_Turnuva_Yönetim_Platformu.ViewModels
     public class RegisterViewModel
     {
         [Required(ErrorMessage = "Ad soyad zorunludur.")]
-        [StringLength(100, MinimumLength = 3)]
+        [StringLength(100, MinimumLength = 3, ErrorMessage = "Ad soyad 3-100 karakter olmalıdır.")]
         [Display(Name = "Ad Soyad")]
         public string FullName { get; set; } = string.Empty;
 
@@ -16,7 +16,7 @@ namespace Espor_Turnuva_Yönetim_Platformu.ViewModels
 
         [Required(ErrorMessage = "Şifre zorunludur.")]
         [DataType(DataType.Password)]
-        [StringLength(100, MinimumLength = 10)]
+        [StringLength(100, MinimumLength = 10, ErrorMessage = "Şifre en az 10 karakter olmalıdır.")]
         [Display(Name = "Şifre")]
         public string Password { get; set; } = string.Empty;
 

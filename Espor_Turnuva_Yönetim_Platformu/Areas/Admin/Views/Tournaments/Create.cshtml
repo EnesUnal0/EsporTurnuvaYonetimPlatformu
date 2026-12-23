@@ -1,0 +1,18 @@
+﻿@model TournamentFormViewModel
+@{
+    ViewData["Title"] = "Turnuva Ekle";
+}
+
+<div class="card admin-form">
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            <partial name="_Form" />
+            <button type="submit" class="btn btn-primary">Taslak olarak kaydet</button>
+            <a asp-action="Index" class="btn btn-link">Vazgeç</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

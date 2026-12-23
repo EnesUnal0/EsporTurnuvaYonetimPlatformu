@@ -1,0 +1,142 @@
+﻿@{
+    // Menüde bulunduğumuz sayfayı işaretlemek için
+    var current = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Active(string name) => name == current ? "active" : "";
+
+    // Adreslerin içindeki @ işareti Razor kodu sanılmasın diye değişkende tutuluyor
+    var adminLteCss = "https://cdn.jsdelivr.net/npm/admin-lte@4.0.0/dist/css/adminlte.min.css";
+    var iconsCss = "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css";
+    var dataTablesCss = "https://cdn.jsdelivr.net/npm/datatables.net-bs5@2.1.8/css/dataTables.bootstrap5.min.css";
+    var adminLteJs = "https://cdn.jsdelivr.net/npm/admin-lte@4.0.0/dist/js/adminlte.min.js";
+    var dataTablesJs = "https://cdn.jsdelivr.net/npm/datatables.net@2.1.8/js/dataTables.min.js";
+    var dataTablesBootstrapJs = "https://cdn.jsdelivr.net/npm/datatables.net-bs5@2.1.8/js/dataTables.bootstrap5.min.js";
+    var sweetAlertJs = "https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js";
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Yönetim Paneli</title>
+    @* Admin teması: AdminLTE 4 (Bootstrap 5 içerir) *@
+    <link rel="stylesheet" href="@adminLteCss" />
+    <link rel="stylesheet" href="@iconsCss" />
+    <link rel="stylesheet" href="@dataTablesCss" />
+    <link rel="stylesheet" href="~/css/match.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/admin/css/admin.css" asp-append-version="true" />
+</head>
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+    <div class="app-wrapper">
+
+        <nav class="app-header navbar navbar-expand bg-body">
+            <div class="container-fluid">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button" aria-label="Menüyü aç veya kapat">
+                            <i class="bi bi-list"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Siteyi görüntüle</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item d-none d-md-block">
+                        <span class="nav-link">@User.Identity?.Name</span>
+                    </li>
+                    <li class="nav-item">
+                        <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                            <button type="submit" class="nav-link btn btn-link">Çıkış Yap</button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+            <div class="sidebar-brand">
+                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="brand-link">
+                    <span class="brand-text">Espor Yönetim</span>
+                </a>
+            </div>
+            <div class="sidebar-wrapper">
+                <nav class="mt-2" aria-label="Yönetim menüsü">
+                    <ul class="nav sidebar-menu flex-column">
+                        <li class="nav-item">
+                            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="nav-link @Active("Dashboard")">
+                                <i class="nav-icon bi bi-speedometer2"></i><p>Özet</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-area="Admin" asp-controller="Games" asp-action="Index" class="nav-link @Active("Games")">
+                                <i class="nav-icon bi bi-controller"></i><p>Oyunlar</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-area="Admin" asp-controller="Tournaments" asp-action="Index" class="nav-link @Active("Tournaments")">
+                                <i class="nav-icon bi bi-trophy"></i><p>Turnuvalar</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-area="Admin" asp-controller="Applications" asp-action="Index" class="nav-link @Active("Applications")">
+                                <i class="nav-icon bi bi-inbox"></i>
+                                <p>Başvurular @await Component.InvokeAsync("PendingApplications")</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-area="Admin" asp-controller="Matches" asp-action="Index" class="nav-link @Active("Matches")">
+                                <i class="nav-icon bi bi-calendar-event"></i><p>Maçlar</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-area="Admin" asp-controller="Teams" asp-action="Index" class="nav-link @Active("Teams")">
+                                <i class="nav-icon bi bi-people"></i><p>Takımlar</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-area="Admin" asp-controller="Announcements" asp-action="Index" class="nav-link @Active("Announcements")">
+                                <i class="nav-icon bi bi-megaphone"></i><p>Duyurular</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-area="Admin" asp-controller="Users" asp-action="Index" class="nav-link @Active("Users")">
+                                <i class="nav-icon bi bi-person-gear"></i><p>Kullanıcılar</p>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <main class="app-main">
+            <div class="app-content-header">
+                <div class="container-fluid d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+                    <div>@await RenderSectionAsync("Actions", required: false)</div>
+                </div>
+            </div>
+            <div class="app-content">
+                <div class="container-fluid">
+                    @RenderBody()
+                </div>
+            </div>
+        </main>
+
+        <footer class="app-footer">Espor Turnuva Yönetim Platformu</footer>
+    </div>
+
+    <partial name="_Notifications" />
+    @* AJAX POST isteklerinde kullanılan CSRF token'ı (bkz. admin.js) *@
+    @Html.AntiForgeryToken()
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="@adminLteJs"></script>
+    <script src="@dataTablesJs"></script>
+    <script src="@dataTablesBootstrapJs"></script>
+    <script src="@sweetAlertJs"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/admin/js/admin.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

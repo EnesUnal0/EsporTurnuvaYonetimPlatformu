@@ -2,7 +2,10 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 using Espor_Turnuva_Yönetim_Platformu.Data;
+using Espor_Turnuva_Yönetim_Platformu.Data.Seed;
 using Espor_Turnuva_Yönetim_Platformu.Models;
+using Espor_Turnuva_Yönetim_Platformu.Repositories.Implementations;
+using Espor_Turnuva_Yönetim_Platformu.Services.Implementations;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -50,6 +53,7 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
 
 })
 .AddEntityFrameworkStores<ApplicationDbContext>()
+.AddErrorDescriber<TurkishIdentityErrorDescriber>()
 .AddDefaultTokenProviders();
 
 
@@ -62,6 +66,24 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LoginPath = "/Account/Login";
     options.AccessDeniedPath = "/Account/AccessDenied";
 });
+
+
+// ========================================
+// 3.1 DEPENDENCY INJECTION (REPOSITORY VE SERVICE)
+// ========================================
+
+// Scoped: her HTTP isteği için bir nesne oluşturulur.
+builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+
+builder.Services.AddScoped<IFileService, FileService>();
+builder.Services.AddScoped<IGameService, GameService>();
+builder.Services.AddScoped<ITeamService, TeamService>();
+builder.Services.AddScoped<ITournamentService, TournamentService>();
+builder.Services.AddScoped<ITournamentEntryService, TournamentEntryService>();
+builder.Services.AddScoped<IMatchService, MatchService>();
+builder.Services.AddScoped<IAnnouncementService, AnnouncementService>();
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IDashboardService, DashboardService>();
 
 
 // ========================================
@@ -80,6 +102,11 @@ using (var scope = app.Services.CreateScope())
     await IdentitySeeder.SeedAsync(
         scope.ServiceProvider,
         app.Configuration);
+
+    // Demo:Password ayarı girilmemişse hiçbir şey yapmaz
+    await DemoDataSeeder.SeedAsync(
+        scope.ServiceProvider,
+        app.Configuration);
 }
 
 
@@ -94,6 +121,10 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// MapStaticAssets yalnızca derleme sırasında var olan dosyaları sunar.
+// Sonradan yüklenen görseller (wwwroot/uploads) için bu satır gerekir.
+app.UseStaticFiles();
 
 app.UseRouting();
 

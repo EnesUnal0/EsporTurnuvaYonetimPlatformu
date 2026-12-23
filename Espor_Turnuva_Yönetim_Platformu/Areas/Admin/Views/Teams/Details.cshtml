@@ -1,0 +1,22 @@
+﻿@model TeamDetailsViewModel
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+@section Actions {
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Düzenle</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Listeye dön</a>
+}
+
+<div class="card">
+    <div class="card-body">
+        <div class="d-flex align-items-center gap-3 mb-4">
+            <team-logo src="@Model.LogoUrl" name="@Model.Name" size="64"></team-logo>
+            <div>
+                <strong>@Model.GameName</strong>
+                <div>Kuruluş: @Html.DateText(TurkeyTime.FromUtc(Model.CreatedAt))</div>
+            </div>
+        </div>
+        <partial name="_Roster" />
+    </div>
+</div>

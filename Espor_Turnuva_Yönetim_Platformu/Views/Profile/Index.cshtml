@@ -1,0 +1,79 @@
+﻿@model ProfileViewModel
+@{
+    ViewData["Title"] = "Profilim";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="mb-0">@Model.FullName</h1>
+        <span class="text-muted">@Model.Email</span>
+    </div>
+    <a asp-action="Edit" class="btn btn-outline-primary">Profili düzenle</a>
+</div>
+
+<div class="row gx-lg-5 gy-5">
+    <div class="col-lg-5">
+        <div class="section-head">
+            <h2>Takımlarım</h2>
+            <a asp-controller="Teams" asp-action="Create">Takım oluştur</a>
+        </div>
+        @if (Model.Teams.Count == 0)
+        {
+            <p class="text-muted">Henüz bir takımda değilsiniz.</p>
+        }
+        <ul class="team-list">
+            @foreach (var team in Model.Teams)
+            {
+                <li>
+                    <team-logo src="@team.LogoUrl" name="@team.Name" size="44"></team-logo>
+                    <div>
+                        <a asp-controller="Teams" asp-action="Details" asp-route-id="@team.Id">@team.Name</a>
+                        <div class="text-muted">@team.GameName</div>
+                    </div>
+                </li>
+            }
+        </ul>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="section-head">
+            <h2>Turnuva başvurularım</h2>
+        </div>
+        @if (Model.Entries.Count == 0)
+        {
+            <p class="text-muted">Takımlarınızın henüz başvurusu yok. <a asp-controller="Tournaments" asp-action="Index">Açık turnuvalara bakın</a></p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr><th>Turnuva</th><th>Takım</th><th>Başvuru</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var entry in Model.Entries)
+                        {
+                            <tr>
+                                <td><a asp-controller="Tournaments" asp-action="Details" asp-route-id="@entry.TournamentId">@entry.TournamentName</a></td>
+                                <td>@entry.TeamName</td>
+                                <td>@Html.StatusBadge(entry.Status)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="section-head mt-5">
+    <h2>Maç geçmişim</h2>
+</div>
+@if (Model.Matches.Count == 0)
+{
+    <p class="text-muted">Henüz maçınız yok.</p>
+}
+@foreach (var match in Model.Matches)
+{
+    <partial name="_MatchRow" model="match" />
+}

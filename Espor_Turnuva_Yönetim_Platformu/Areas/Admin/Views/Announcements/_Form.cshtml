@@ -1,0 +1,27 @@
+﻿@model AnnouncementFormViewModel
+@* Duyuru ekleme ve düzenleme formlarının ortak alanları *@
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+<div class="mb-3">
+    <label asp-for="Title" class="form-label"></label>
+    <input asp-for="Title" class="form-control" />
+    <span asp-validation-for="Title" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Content" class="form-label"></label>
+    <textarea asp-for="Content" class="form-control" rows="8"></textarea>
+    <span asp-validation-for="Content" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="TournamentId" class="form-label"></label>
+    <select asp-for="TournamentId" asp-items="Model.Tournaments" class="form-select">
+        <option value="">Genel duyuru</option>
+    </select>
+</div>
+
+<div class="form-check mb-4">
+    <input asp-for="IsPublished" class="form-check-input" />
+    <label asp-for="IsPublished" class="form-check-label"></label>
+</div>

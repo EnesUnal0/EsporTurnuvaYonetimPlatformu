@@ -1,15 +1,19 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 
 namespace Espor_Turnuva_Yönetim_Platformu.Areas.Admin.Controllers
 {
-    [Area("Admin")]
-    [Authorize(Roles = "Admin")]
-    public class DashboardController : Controller
+    public class DashboardController : AdminBaseController
     {
-        public IActionResult Index()
+        private readonly IDashboardService _dashboard;
+
+        public DashboardController(IDashboardService dashboard)
         {
-            return View();
+            _dashboard = dashboard;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            return View(await _dashboard.GetAsync());
         }
     }
 }
