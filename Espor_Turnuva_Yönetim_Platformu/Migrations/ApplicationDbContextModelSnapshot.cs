@@ -173,6 +173,9 @@ namespace Espor_Turnuva_Yönetim_Platformu.Migrations
                     b.Property<int>("ParticipantBEntryId")
                         .HasColumnType("int");
 
+                    b.Property<int>("Round")
+                        .HasColumnType("int");
+
                     b.Property<DateTime?>("ScheduledAt")
                         .HasColumnType("datetime2");
 

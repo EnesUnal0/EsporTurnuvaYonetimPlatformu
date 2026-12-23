@@ -1,0 +1,55 @@
+﻿@{
+    ViewData["Title"] = "Oyunlar";
+}
+
+@section Actions {
+    <a asp-action="Create" class="btn btn-primary">Oyun ekle</a>
+}
+
+<div class="card table-card">
+    <div class="card-body">
+        <div class="filter-bar">
+            <div>
+                <label for="activeFilter" class="form-label">Durum</label>
+                <select id="activeFilter" class="form-select">
+                    <option value="">Tümü</option>
+                    <option value="true">Aktif</option>
+                    <option value="false">Pasif</option>
+                </select>
+            </div>
+        </div>
+        <table id="gamesTable" class="table table-hover align-middle w-100"></table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const baseUrl = '@Url.Action("Index", "Games", new { area = "Admin" })';
+
+        const table = createTable('#gamesTable', '@Url.Action("List")', [
+            { data: 'name', title: 'Oyun' },
+            { data: 'teamCount', title: 'Takım' },
+            { data: 'tournamentCount', title: 'Turnuva' },
+            {
+                data: 'isActive',
+                title: 'Durum',
+                render: function (data) {
+                    return data
+                        ? '<span class="badge text-bg-success">Aktif</span>'
+                        : '<span class="badge text-bg-secondary">Pasif</span>';
+                }
+            },
+            actionColumn(function (row) {
+                return linkButton(baseUrl + '/Details/' + row.id, 'Detay') +
+                    linkButton(baseUrl + '/Edit/' + row.id, 'Düzenle') +
+                    postButton(baseUrl + '/Delete/' + row.id, 'Sil', 'outline-danger', 'Oyun silinsin mi?');
+            })
+        ], [[0, 'asc']], function () {
+            return { isActive: $('#activeFilter').val() };
+        });
+
+        $('#activeFilter').on('change', function () {
+            table.ajax.reload();
+        });
+    </script>
+}

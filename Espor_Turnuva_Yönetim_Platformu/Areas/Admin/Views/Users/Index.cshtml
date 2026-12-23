@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Kullanıcılar";
+}
+
+<div class="card table-card">
+    <div class="card-body">
+        <table id="usersTable" class="table table-hover align-middle w-100"></table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const baseUrl = '@Url.Action("Index", "Users", new { area = "Admin" })';
+
+        createTable('#usersTable', '@Url.Action("List")', [
+            { data: 'fullName', title: 'Ad soyad' },
+            { data: 'email', title: 'E-posta' },
+            { data: 'teamCount', title: 'Takım', orderable: false },
+            {
+                data: 'isLocked',
+                title: 'Durum',
+                orderable: false,
+                render: function (data, type, row) {
+                    if (row.isAdmin) {
+                        return '<span class="badge text-bg-primary">Yönetici</span>';
+                    }
+                    return data
+                        ? '<span class="badge text-bg-danger">Pasif</span>'
+                        : '<span class="badge text-bg-success">Aktif</span>';
+                }
+            },
+            actionColumn(function (row) {
+                if (row.isAdmin) {
+                    return '';
+                }
+                return row.isLocked
+                    ? postButton(baseUrl + '/ToggleLock/' + row.id, 'Aktif yap', 'outline-success', 'Kullanıcı aktif yapılsın mı?')
+                    : postButton(baseUrl + '/ToggleLock/' + row.id, 'Pasif yap', 'outline-danger', 'Kullanıcı pasif yapılsın mı? Giriş yapamayacak.');
+            })
+        ], [[0, 'asc']]);
+    </script>
+}

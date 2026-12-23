@@ -1,0 +1,48 @@
+﻿@{
+    ViewData["Title"] = "Turnuva Başvuruları";
+}
+
+<div class="card table-card">
+    <div class="card-body">
+        <div class="filter-bar">
+            <div>
+                <label for="statusFilter" class="form-label">Durum</label>
+                <select id="statusFilter" class="form-select" asp-items="Html.GetEnumSelectList<TournamentEntryStatus>()">
+                    <option value="">Tümü</option>
+                </select>
+            </div>
+        </div>
+        <table id="applicationsTable" class="table table-hover align-middle w-100"></table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const baseUrl = '@Url.Action("Index", "Applications", new { area = "Admin" })';
+        const teamUrl = '@Url.Action("Index", "Teams", new { area = "Admin" })';
+
+        const table = createTable('#applicationsTable', '@Url.Action("List")', [
+            { data: 'teamName', title: 'Takım' },
+            { data: 'memberCount', title: 'Oyuncu', orderable: false },
+            { data: 'tournamentName', title: 'Turnuva' },
+            { data: 'appliedAt', title: 'Başvuru tarihi' },
+            statusColumn('Durum'),
+            actionColumn(function (row) {
+                let buttons = linkButton(teamUrl + '/Details/' + row.teamId, 'Kadro');
+
+                if (row.canReview) {
+                    buttons += postButton(baseUrl + '/Approve/' + row.id, 'Onayla', 'success', 'Başvuru onaylansın mı?');
+                    buttons += postButton(baseUrl + '/Reject/' + row.id, 'Reddet', 'outline-danger', 'Başvuru reddedilsin mi?');
+                }
+
+                return buttons;
+            })
+        ], [[3, 'desc']], function () {
+            return { status: $('#statusFilter').val() };
+        });
+
+        $('#statusFilter').on('change', function () {
+            table.ajax.reload();
+        });
+    </script>
+}

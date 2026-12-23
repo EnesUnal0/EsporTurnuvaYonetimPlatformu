@@ -1,0 +1,46 @@
+﻿@{
+    ViewData["Title"] = "Turnuvalar";
+}
+
+@section Actions {
+    <a asp-action="Create" class="btn btn-primary">Turnuva ekle</a>
+}
+
+<div class="card table-card">
+    <div class="card-body">
+        <div class="filter-bar">
+            <div>
+                <label for="statusFilter" class="form-label">Durum</label>
+                <select id="statusFilter" class="form-select" asp-items="Html.GetEnumSelectList<TournamentStatus>()">
+                    <option value="">Tümü</option>
+                </select>
+            </div>
+        </div>
+        <table id="tournamentsTable" class="table table-hover align-middle w-100"></table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const baseUrl = '@Url.Action("Index", "Tournaments", new { area = "Admin" })';
+
+        const table = createTable('#tournamentsTable', '@Url.Action("List")', [
+            { data: 'name', title: 'Turnuva' },
+            { data: 'gameName', title: 'Oyun' },
+            { data: 'startAt', title: 'Başlangıç' },
+            { data: 'entries', title: 'Takım', orderable: false },
+            statusColumn('Durum'),
+            actionColumn(function (row) {
+                return linkButton(baseUrl + '/Details/' + row.id, 'Yönet') +
+                    linkButton(baseUrl + '/Edit/' + row.id, 'Düzenle') +
+                    postButton(baseUrl + '/Delete/' + row.id, 'Sil', 'outline-danger', 'Turnuva silinsin mi?');
+            })
+        ], [[2, 'desc']], function () {
+            return { status: $('#statusFilter').val() };
+        });
+
+        $('#statusFilter').on('change', function () {
+            table.ajax.reload();
+        });
+    </script>
+}

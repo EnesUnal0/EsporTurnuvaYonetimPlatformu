@@ -1,55 +1,28 @@
-﻿@* Admin giriş yaptıysa yönetim paneli bağlantısını göster *@
-@if (User.Identity?.IsAuthenticated == true && User.IsInRole("Admin"))
-{
-    <li class="nav-item">
-        <a class="nav-link"
-           asp-area="Admin"
-           asp-controller="Dashboard"
-           asp-action="Index">
-            Yönetim Paneli
-        </a>
-    </li>
-}
-
-@* Kullanıcı giriş yaptıysa *@
+﻿@* asp-area="" önemli: Admin alanındayken de bağlantılar doğru adrese gitsin *@
 @if (User.Identity?.IsAuthenticated == true)
 {
+    if (User.IsInRole("Admin"))
+    {
+        <li class="nav-item">
+            <a class="nav-link" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Yönetim Paneli</a>
+        </li>
+    }
+
     <li class="nav-item">
-        <span class="nav-link">
-            Merhaba, @User.Identity.Name
-        </span>
+        <a class="nav-link" asp-area="" asp-controller="Profile" asp-action="Index">Profilim</a>
     </li>
-
     <li class="nav-item">
-        <form asp-controller="Account"
-              asp-action="Logout"
-              method="post"
-              class="d-inline">
-
-            <button type="submit"
-                    class="nav-link btn btn-link">
-                Çıkış Yap
-            </button>
-
+        <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+            <button type="submit" class="nav-link btn btn-link">Çıkış Yap</button>
         </form>
     </li>
 }
 else
 {
-    @* Giriş yapmamış kullanıcı *@
     <li class="nav-item">
-        <a class="nav-link"
-           asp-controller="Account"
-           asp-action="Login">
-            Giriş Yap
-        </a>
+        <a class="nav-link" asp-area="" asp-controller="Account" asp-action="Login">Giriş Yap</a>
     </li>
-
     <li class="nav-item">
-        <a class="nav-link"
-           asp-controller="Account"
-           asp-action="Register">
-            Kayıt Ol
-        </a>
+        <a class="nav-link" asp-area="" asp-controller="Account" asp-action="Register">Kayıt Ol</a>
     </li>
 }

@@ -1,0 +1,26 @@
+﻿@model List<BracketRoundViewModel>
+@* Turnuva ağacı: her tur bir sütun. Hem public sitede hem Admin'de kullanılır. *@
+<div class="bracket">
+    @foreach (var round in Model)
+    {
+        <section class="bracket-round">
+            <h3 class="bracket-title">@round.Name</h3>
+            <div class="bracket-matches">
+                @foreach (var match in round.Matches)
+                {
+                    <div class="bracket-match">
+                        <div class="bracket-team @(match.TeamAWon ? "is-winner" : "")">
+                            <span>@match.TeamAName</span>
+                            <strong>@(match.HasScore ? match.ScoreA.ToString() : "")</strong>
+                        </div>
+                        <div class="bracket-team @(match.TeamBWon ? "is-winner" : "")">
+                            <span>@match.TeamBName</span>
+                            <strong>@(match.HasScore ? match.ScoreB.ToString() : "")</strong>
+                        </div>
+                        <div class="bracket-date">@Html.DateText(match.ScheduledAt)</div>
+                    </div>
+                }
+            </div>
+        </section>
+    }
+</div>

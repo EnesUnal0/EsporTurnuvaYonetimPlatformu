@@ -1,0 +1,28 @@
+﻿@model PagedResult<AnnouncementViewModel>
+@{
+    ViewData["Title"] = "Duyurular";
+}
+
+<h1>Duyurular</h1>
+
+@if (Model.Items.Count == 0)
+{
+    <p class="text-muted">Henüz duyuru yok.</p>
+}
+
+@foreach (var item in Model.Items)
+{
+    <article class="news-item">
+        <h2><a asp-action="Details" asp-route-id="@item.Id">@item.Title</a></h2>
+        <p class="text-muted">
+            @Html.DateText(TurkeyTime.FromUtc(item.CreatedAt))
+            @if (item.TournamentName != null)
+            {
+                <span>, @item.TournamentName</span>
+            }
+        </p>
+        <p>@(item.Content.Length > 200 ? item.Content.Substring(0, 200) + "..." : item.Content)</p>
+    </article>
+}
+
+<pager current-page="Model.Page" total-pages="Model.TotalPages"></pager>

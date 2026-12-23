@@ -1,0 +1,41 @@
+﻿@model TeamListViewModel
+@{
+    ViewData["Title"] = "Takımlar";
+}
+
+<div class="page-head">
+    <h1>Takımlar</h1>
+    <a asp-action="Create" class="btn btn-primary">Takım oluştur</a>
+</div>
+
+<form method="get" asp-action="Index" class="filter-bar">
+    <div>
+        @Html.LabelFor(m => m.Search, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.Search, new { @class = "form-control", type = "search" })
+    </div>
+    <div>
+        @Html.LabelFor(m => m.GameId, new { @class = "form-label" })
+        @Html.DropDownListFor(m => m.GameId, Model.Games, "Tüm oyunlar", new { @class = "form-select" })
+    </div>
+    <button type="submit" class="btn btn-primary">Filtrele</button>
+</form>
+
+@if (Model.Result.Items.Count == 0)
+{
+    <p class="text-muted">Bu filtreye uyan takım yok. <a asp-action="Index">Filtreleri temizle</a></p>
+}
+
+<ul class="team-list team-grid">
+    @foreach (var team in Model.Result.Items)
+    {
+        <li>
+            <team-logo src="@team.LogoUrl" name="@team.Name" size="52"></team-logo>
+            <div>
+                <a asp-action="Details" asp-route-id="@team.Id">@team.Name</a>
+                <div class="text-muted">@team.GameName, @team.MemberCount oyuncu</div>
+            </div>
+        </li>
+    }
+</ul>
+
+<pager current-page="Model.Result.Page" total-pages="Model.Result.TotalPages"></pager>

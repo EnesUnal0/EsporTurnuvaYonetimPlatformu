@@ -1,14 +1,26 @@
-using Espor_Turnuva_Yönetim_Platformu.Models;
+﻿using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using System.Diagnostics;
 
 namespace Espor_Turnuva_Yönetim_Platformu.Controllers
 {
-    public class HomeController : Controller
+    public class HomeController : BaseController
     {
-        public IActionResult Index()
+        private readonly ITournamentService _tournaments;
+        private readonly IMatchService _matches;
+
+        public HomeController(ITournamentService tournaments, IMatchService matches)
         {
-            return View();
+            _tournaments = tournaments;
+            _matches = matches;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            return View(new HomeViewModel
+            {
+                FeaturedMatch = await _matches.GetFeaturedAsync(),
+                Tournaments = await _tournaments.GetHomeListAsync(6)
+            });
         }
 
         public IActionResult Privacy()

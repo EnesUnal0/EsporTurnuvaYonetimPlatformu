@@ -1,0 +1,46 @@
+﻿@model TournamentFormViewModel
+@* Turnuva ekleme ve düzenleme formlarının ortak alanları *@
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="GameId" class="form-label"></label>
+    <select asp-for="GameId" asp-items="Model.Games" class="form-select">
+        <option value="">Oyun seçin</option>
+    </select>
+    <span asp-validation-for="GameId" class="text-danger"></span>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="StartAt" class="form-label"></label>
+        <input asp-for="StartAt" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+        <span asp-validation-for="StartAt" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="MaxEntries" class="form-label"></label>
+        <input asp-for="MaxEntries" class="form-control" />
+        <span asp-validation-for="MaxEntries" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="MinTeamSize" class="form-label"></label>
+        <input asp-for="MinTeamSize" class="form-control" />
+        <span asp-validation-for="MinTeamSize" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="MaxTeamSize" class="form-label"></label>
+        <input asp-for="MaxTeamSize" class="form-control" />
+        <span asp-validation-for="MaxTeamSize" class="text-danger"></span>
+    </div>
+</div>
+
+<div class="mb-4">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>
