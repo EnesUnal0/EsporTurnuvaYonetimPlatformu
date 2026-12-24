@@ -394,6 +394,9 @@ body .swal2-popup .swal2-cancel.swal2-styled {
 
 .match-info { font-size: 0.9375rem; }
 
+.match-info a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.match-info a:hover { color: var(--link); text-decoration: underline; }
+
 /* ---------- TURNUVA AĞACI ---------- */
 .bracket {
   display: flex;

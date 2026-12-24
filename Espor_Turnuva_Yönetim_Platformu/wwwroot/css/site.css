@@ -230,7 +230,24 @@ html { background: var(--page); }
 .page-head h1 { margin: 0; }
 .section-head { margin-bottom: 0.875rem; }
 .section-head h2 { margin: 0; }
-.section-head a { font-weight: 600; }
+
+/* Başlığın yanındaki "Tümü" bağlantıları: küçük, sakin buton */
+.section-head a {
+  padding: 0.35rem 0.9rem;
+  border-radius: 0 0 0 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.section-head a:hover {
+  background: var(--kor);
+  color: var(--komur);
+}
+
 .section { margin-bottom: 2.75rem; }
 
 .form-page { max-width: 38rem; }
